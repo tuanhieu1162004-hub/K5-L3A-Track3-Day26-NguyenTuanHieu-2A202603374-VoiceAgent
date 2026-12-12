@@ -118,6 +118,32 @@ def test_missing_glob_is_reported(tmp_path):
         latency_report([str(tmp_path / "missing-*.jsonl")])
 
 
+def test_evaluation_json_reads_both_observers_without_mixing_their_clocks(tmp_path):
+    path = tmp_path / "evaluation.json"
+    path.write_text(
+        json.dumps(
+            {
+                "results": [
+                    {
+                        "server_latency_sample": {"server_speech_latency_s": 5},
+                        "turn_latency_sample": {"turn_end_to_bot_speech_s": 2},
+                    },
+                    {
+                        "server_latency_sample": {"server_speech_latency_s": 7},
+                        "turn_latency_sample": {"turn_end_to_bot_speech_s": 4},
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    stats = latency_report([str(path)])
+    assert stats[SILENCE_METHOD].count == stats[TURN_METHOD].count == 2
+    assert stats[SILENCE_METHOD].mean_s == 6
+    assert stats[TURN_METHOD].mean_s == 3
+    assert stats[TURN_METHOD].p90_s == 4
+
+
 def test_invalid_json_line_is_reported_without_echoing_content(tmp_path):
     path = tmp_path / "broken.jsonl"
     path.write_text("{}\nprivate-invalid-content\n", encoding="utf-8")

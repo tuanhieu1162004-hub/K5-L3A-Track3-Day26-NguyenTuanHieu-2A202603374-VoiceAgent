@@ -5,7 +5,7 @@ import json
 import pytest
 
 from voice_agent.evaluation import load_cases
-from voice_agent.latency import SILENCE_METHOD, latency_report
+from voice_agent.latency import SILENCE_METHOD, TURN_METHOD, latency_report
 
 from .conftest import ROOT
 
@@ -58,3 +58,16 @@ def test_current_complete_round_uses_one_session_and_no_replacement():
     assert report["first_attempt_correct"] == report["correct"]
     assert all("first_attempt" not in row for row in report["results"])
     assert len({row["response_pair_number"] for row in report["results"]}) == report["total"]
+
+
+def test_exported_metrics_match_both_observers_and_deduplicate_against_the_report():
+    report_path = ROOT / "report/voice-evaluation.json"
+    metrics_path = ROOT / "report/latency-evaluation.jsonl"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    standalone = latency_report([str(metrics_path)])
+    combined = latency_report([str(metrics_path), str(report_path)])
+    assert combined == standalone
+    turn = combined[TURN_METHOD]
+    assert turn.count == report["turn_latency_samples"] == report["total"]
+    assert turn.mean_s == pytest.approx(report["mean_turn_end_to_bot_speech_s"])
+    assert turn.p90_s == pytest.approx(report["p90_turn_end_to_bot_speech_s"])

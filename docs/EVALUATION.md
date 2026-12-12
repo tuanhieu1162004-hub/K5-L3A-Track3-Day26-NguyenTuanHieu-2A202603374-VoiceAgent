@@ -159,6 +159,6 @@ Hai lệnh đầu dùng log cục bộ; file report chứa đúng metric thực 
 chấm tái lập sau clone. CLI loại trùng, tách method, không lấy timestamp kết thúc câu
 assistant làm tiếng đầu và không tạo số liệu khi thiếu mẫu.
 
-Ruff và **96 test** đã đạt trên máy. Workflow Ubuntu/Python 3.12 chạy lint, test, retrieval,
+Ruff và **98 test** đã đạt trên máy. Workflow Ubuntu/Python 3.12 chạy lint, test, retrieval,
 submission-check và thống kê offline; có quét secret trong test. Trạng thái commit nộp:
 [GitHub Actions](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions).

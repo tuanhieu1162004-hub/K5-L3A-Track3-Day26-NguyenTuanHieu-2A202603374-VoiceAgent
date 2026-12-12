@@ -27,6 +27,8 @@ voice-agent latency report/voice-evaluation-v4-first-attempt.json
 ```
 
 CLI offline không cần key, mở rộng glob trong Python để dùng được trên PowerShell.
+Khi đọc báo cáo JSON, CLI lấy cả server_latency_sample và turn_latency_sample, thống kê
+riêng hai method giống khi đọc transcript. CI chạy file JSONL của đủ cả hai observer.
 Xuất mean/p90/min/max theo method. p90 nearest rank: vị trí ceil(0.9*n) trong dãy tăng.
 Bản sao timing/transcript cùng session/method/sample chỉ tính một lần; giá trị mâu thuẫn
 báo lỗi. JSON lỗi, âm, NaN/Infinity và sai kiểu đều báo lỗi; không có mẫu không tạo mean=0.

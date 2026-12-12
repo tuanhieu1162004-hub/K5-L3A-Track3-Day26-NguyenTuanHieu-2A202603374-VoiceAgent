@@ -53,6 +53,7 @@ và git log --oneline sau đổi chủ đề. Không commit video.
 Có observer đúng hai frame yêu cầu, metric trong transcript JSONL, CLI mean/p90,
 test mới và số đo thực trước/sau. [Hướng dẫn bài C](../docs/advanced/latency.md),
 [kiến trúc](../ARCHITECTURE.md).
+[Bảng đối chiếu từng yêu cầu bonus C](BONUS.md).
 
 Chạy offline bằng artifact đã chọn, không cần key:
 ```powershell
@@ -62,7 +63,7 @@ voice-agent latency report/voice-evaluation.json
 
 ## Kiểm tra và khai báo AI
 
-Ruff và **96 test** đạt local; retrieval 26/26, API văn bản 26/26, submission-check đạt.
+Ruff và **98 test** đạt local; retrieval 26/26, API văn bản 26/26, submission-check đạt.
 CI Ubuntu/Python 3.12 kiểm tra lint, test, retrieval, bài nộp và thống kê latency.
 CI không gọi API tính phí. Kiểm tra badge/commit được nộp tại
 [GitHub Actions](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions);

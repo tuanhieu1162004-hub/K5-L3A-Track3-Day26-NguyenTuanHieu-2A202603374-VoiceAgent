@@ -28,4 +28,4 @@ jobs:
       - name: Submission checklist (offline)
         run: voice-agent submission-check
       - name: Recorded latency statistics (offline)
-        run: voice-agent latency report/voice-evaluation.json
+        run: voice-agent latency report/latency-evaluation.jsonl

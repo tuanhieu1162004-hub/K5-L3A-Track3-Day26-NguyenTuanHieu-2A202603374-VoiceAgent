@@ -69,7 +69,10 @@ def _read_records(path: Path) -> list:
     if not all(isinstance(row, dict) for row in raw["results"]):
         raise ValueError(f"{path}: results phải chứa các object")
     return [
-        row["server_latency_sample"] for row in raw["results"] if row.get("server_latency_sample")
+        row[field]
+        for row in raw["results"]
+        for field in ("server_latency_sample", "turn_latency_sample")
+        if row.get(field) is not None
     ]
 
 

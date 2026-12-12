@@ -140,7 +140,7 @@ Cài python -m pip install -e ".[dev]"; cấu hình .env từ .env.example, đi�
 [Runbook](docs/VOICE_RUNBOOK.md), [26 câu đầy đủ](docs/VOICE_EVALUATION.md).
 Windows banner Unicode khi redirect đã sửa bằng PYTHONIOENCODING=utf-8, có test cp1252.
 
-Ruff và 96 test đạt local; retrieval và API văn bản đều 26/26. CI Ubuntu/Python 3.12
+Ruff và 98 test đạt local; retrieval và API văn bản đều 26/26. CI Ubuntu/Python 3.12
 chạy lint, test, retrieval, submission-check, thống kê offline; không dùng key thật.
 [Trạng thái commit nộp](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions).
 Workflow có trigger push, PR, chạy thủ công. Chỉ xác nhận CI xanh khi có run thành công.
