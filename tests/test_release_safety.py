@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 
 import pytest
 
@@ -56,10 +57,37 @@ def test_gitignore_protects_secrets_and_logs():
 
 
 def test_no_secret_in_tracked_sources():
-    for path in [*ROOT.glob("src/**/*.py"), *ROOT.glob("*.md"), *ROOT.glob("docs/**/*.md")]:
+    patterns = (
+        "src/**/*.py",
+        "*.md",
+        "*.toml",
+        "docs/**/*.md",
+        "report/**/*.md",
+        "report/**/*.json",
+        "report/**/*.jsonl",
+        "knowledge/**/*.md",
+        "eval/**/*.json",
+        ".github/workflows/*.yml",
+    )
+    for path in (path for pattern in patterns for path in ROOT.glob(pattern)):
         text = path.read_text(encoding="utf-8")
         for pattern in SECRET_PATTERNS:
             assert not pattern.search(text), f"Có thể lộ secret trong {path}"
+
+
+def test_git_tracks_no_credentials_raw_logs_or_recordings():
+    paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT, text=True).split("\0")
+    forbidden = []
+    for name in filter(None, paths):
+        path = ROOT / name
+        local_env = path.name == ".env" or (
+            path.name.startswith(".env.") and path.name != ".env.example"
+        )
+        raw_log = name.startswith("logs/") and name != "logs/.gitkeep"
+        media = path.suffix.lower() in {".wav", ".mp3", ".mp4", ".webm", ".m4a"}
+        if local_env or raw_log or media:
+            forbidden.append(name)
+    assert not forbidden, f"Không được commit credentials, log thô hoặc media: {forbidden}"
 
 
 @pytest.mark.parametrize(

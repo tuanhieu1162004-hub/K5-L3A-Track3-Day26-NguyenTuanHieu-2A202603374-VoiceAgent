@@ -1,34 +1,98 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Git Buddy — Git cơ bản cho người mới
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Diễn giải từ tài liệu chính thức Git, truy cập ngày 12/12/2026. Phạm vi: thao tác Git
+cơ bản; không gồm quản trị GitHub, CI/CD, rebase nâng cao hoặc phục hồi dữ liệu đã mất.
+Tên file và nhánh là ví dụ. Mỗi mục có nguồn để đối chiếu.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Khởi tạo kho mã mới bằng git init như thế nào?
+Trong thư mục dự án, chạy git init để tạo kho mã Git.
+Nguồn: https://git-scm.com/cheat-sheet
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Tải bản sao repository bằng git clone như thế nào?
+Chạy git clone kèm địa chỉ kho mã để tải bản sao về máy.
+Nguồn: https://git-scm.com/docs/user-manual.html
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Kiểm tra trạng thái file với git status như thế nào?
+Chạy git status để xem trạng thái file trước khi lưu thay đổi.
+Nguồn: https://git-scm.com/cheat-sheet
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Đưa thay đổi vào staging bằng git add như thế nào?
+Chạy git add README.md để chọn nội dung hiện tại của file cho lần commit tiếp theo.
+Nếu sửa file sau đó, cần add lại phần sửa mới. Staging là vùng chuẩn bị trước khi commit.
+Nguồn: https://git-scm.com/docs/git-add
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Lưu thay đổi thành commit bằng lệnh nào?
+Sau git add, chạy git commit -m "Mo ta thay doi" để lưu nội dung staging thành commit
+trong kho cục bộ. Commit không tự tải thay đổi lên máy chủ.
+Nguồn: https://git-scm.com/docs/git-commit
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Xem khác biệt chưa staging với git diff như thế nào?
+Chạy git diff để xem phần sửa chưa staging.
+Nguồn: https://git-scm.com/cheat-sheet
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Xem thay đổi đã staging bằng git diff staged như thế nào?
+Chạy git diff --staged để xem phần đã chọn cho commit.
+Nguồn: https://git-scm.com/cheat-sheet
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Xem lịch sử commit với git log như thế nào?
+Chạy git log --oneline để xem lịch sử commit gọn, mỗi commit một dòng.
+Nguồn: https://git-scm.com/cheat-sheet
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?
+Chạy git switch -c ten-nhanh để tạo nhánh mới từ vị trí hiện tại và chuyển sang nhánh đó.
+Nhánh giúp tách phần công việc đang phát triển khỏi nhánh chính.
+Nguồn: https://git-scm.com/docs/git-switch
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Chuyển sang nhánh có sẵn bằng git switch như thế nào?
+Chạy git switch ten-nhanh để chuyển sang nhánh đã tồn tại. Nếu thay đổi chưa lưu có nguy cơ
+bị ghi đè, Git sẽ từ chối; hãy commit hoặc cất tạm thay đổi trước khi thử lại.
+Nguồn: https://git-scm.com/docs/git-switch
+
+## Liệt kê các nhánh cục bộ bằng lệnh nào?
+Chạy git branch để liệt kê các nhánh cục bộ.
+Nguồn: https://git-scm.com/cheat-sheet
+
+## Gộp nhánh với git merge như thế nào?
+Chuyển sang nhánh muốn nhận thay đổi rồi chạy git merge ten-nhanh-nguon. Ví dụ, khi đang ở
+main, git merge tinh-nang tích hợp nhánh tinh-nang vào main. Có thể cần giải quyết xung đột.
+Nguồn: https://git-scm.com/docs/git-merge
+
+## Xử lý xung đột merge conflict như thế nào?
+Chạy git status để tìm file xung đột, mở file và chỉnh nội dung cần giữ, xóa các dấu đánh dấu
+xung đột. Sau đó git add các file đã sửa và git commit để hoàn tất merge khi Git yêu cầu.
+Nguồn: https://git-scm.com/docs/git-merge
+
+## Thêm địa chỉ remote origin bằng lệnh nào?
+Chạy git remote add origin DIA_CHI_KHO để đặt tên origin cho kho từ xa. Dùng git remote -v
+để xem địa chỉ fetch và push đã cấu hình. Thêm remote không tự tải hoặc gửi commit.
+Nguồn: https://git-scm.com/docs/git-remote
+
+## Tải cập nhật remote bằng git fetch khác pull thế nào?
+Chạy git fetch origin để tải dữ liệu và cập nhật các tham chiếu theo dõi remote. Fetch không
+tự gộp thay đổi vào nhánh đang làm việc; bạn có thể xem trước rồi quyết định cách tích hợp.
+Nguồn: https://git-scm.com/docs/git-fetch
+
+## Cập nhật nhánh hiện tại bằng git pull như thế nào?
+Git pull tải thay đổi bằng fetch rồi tích hợp vào nhánh hiện tại. Với git pull --ff-only,
+Git chỉ cập nhật khi có thể tiến thẳng; nếu hai nhánh đã phân kỳ thì lệnh sẽ từ chối.
+Nguồn: https://git-scm.com/docs/git-pull
+
+## Gửi commit lên remote bằng git push như thế nào?
+Chạy git push -u origin ten-nhanh để gửi nhánh lên origin và thiết lập upstream. Các lần sau
+có thể dùng git push khi upstream phù hợp. Push gửi commit; sửa file chưa commit chưa được gửi.
+Nguồn: https://git-scm.com/docs/git-push
+
+## Bỏ chọn file đã add bằng git restore staged như thế nào?
+Với kho đã có commit, chạy git restore --staged README.md để đưa file ra khỏi staging.
+Nội dung sửa trong thư mục làm việc vẫn còn. Mặc định nội dung staging được lấy từ HEAD.
+Nguồn: https://git-scm.com/docs/git-restore
+
+## Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?
+Git restore README.md khôi phục file trong thư mục làm việc từ staging theo mặc định.
+Các sửa đổi chưa staging của file đó sẽ bị mất; hãy sao lưu nếu còn cần chúng.
+Nguồn: https://git-scm.com/docs/git-restore
+
+## Bỏ qua file bằng gitignore có tác dụng gì?
+Thêm mẫu tên vào .gitignore để Git bỏ qua file chưa được theo dõi, ví dụ thêm .env cho cấu
+hình cục bộ. File đã được theo dõi không tự ngừng theo dõi chỉ vì thêm vào .gitignore.
+Nguồn: https://git-scm.com/docs/gitignore

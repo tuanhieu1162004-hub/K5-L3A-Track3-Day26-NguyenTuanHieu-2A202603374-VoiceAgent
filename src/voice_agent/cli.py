@@ -1,4 +1,4 @@
-"""CLI: voice-agent {check, ask, eval, run, submission-check}."""
+"""CLI: voice-agent {check, ask, eval, latency, run, submission-check}."""
 
 from __future__ import annotations
 
@@ -126,7 +126,35 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
     cmd = [sys.executable, "-m", "voice_agent.bot", "--host", args.host, "--port", str(args.port)]
     print(f"→ Mở trình duyệt: http://localhost:{args.port}/client  (Ctrl+C để dừng)")
-    return subprocess.call(cmd, env=os.environ.copy())
+    child_env = os.environ.copy()
+    # Pipecat in Unicode banner; Windows redirected output otherwise uses cp1252.
+    child_env["PYTHONIOENCODING"] = "utf-8"
+    return subprocess.call(cmd, env=child_env)
+
+
+def cmd_latency(args: argparse.Namespace) -> int:
+    import json
+
+    from .latency import latency_report
+
+    try:
+        stats = latency_report(args.paths)
+    except (OSError, ValueError) as exc:
+        print(f"✗ {exc}")
+        return 1
+    if not stats:
+        print("Chưa có mẫu latency. Không suy ra latency từ timestamp kết thúc transcript.")
+        return 1
+    if args.json:
+        print(json.dumps({method: value.as_dict() for method, value in stats.items()}, indent=2))
+    else:
+        for method, value in stats.items():
+            print(
+                f"{method}: n={value.count}, mean={value.mean_s:.3f}s, p90={value.p90_s:.3f}s, "
+                f"min={value.min_s:.3f}s, max={value.max_s:.3f}s"
+            )
+        print("p90: nearest rank. Số đo phía server, không gồm độ trễ phát tiếng ở trình duyệt.")
+    return 0
 
 
 def has_video_link(text: str) -> bool:
@@ -213,6 +241,11 @@ def build_parser() -> argparse.ArgumentParser:
     ev = sub.add_parser("eval", help="Đo retrieval accuracy trên eval/questions.json (offline)")
     ev.add_argument("--path", default=EVAL_PATH)
     ev.set_defaults(func=cmd_eval)
+
+    latency = sub.add_parser("latency", help="Thống kê mean/p90 từ số đo JSONL hoặc báo cáo eval")
+    latency.add_argument("paths", nargs="+", help="File hoặc wildcard, ví dụ logs/timing-*.jsonl")
+    latency.add_argument("--json", action="store_true", help="Xuất thống kê dạng JSON")
+    latency.set_defaults(func=cmd_latency)
 
     run = sub.add_parser("run", help="Chạy voice agent, mở http://localhost:7860/client")
     run.add_argument("--host", default="localhost")

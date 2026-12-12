@@ -1,0 +1,162 @@
+{
+  "mode": "actual_user_micro_validation",
+  "configuration": {
+    "session": "cf5d7fa9",
+    "profile": "baseline",
+    "created_at": 1797071952.883562,
+    "pipecat_version": "1.18.0",
+    "pipeline_revision": "grounded_faq_v2",
+    "stt_prompt_enabled": true,
+    "stt_prompt_sha256": "eb6bea9ddc98580944ae0447dd60e240665c46de9af3fc773d3f65b7488633f4",
+    "system_prompt_sha256": "23310f7f6a22233bac68813cfd8c436bad2519792e96e2f12872cb9e2b4807c7",
+    "knowledge_sha256": "f6fdf48e925b10f93b5f6d1f337de3aa97455a5dd5550dab58b7692137d33c5d",
+    "stt": "openai:gpt-4o-transcribe",
+    "llm": "openai:gpt-4.1-mini",
+    "tts": "openai:gpt-realtime-2.1-mini",
+    "language": "vi",
+    "voice": "marin",
+    "tts_speed": 1.0,
+    "max_tokens": 300,
+    "temperature": 0.3,
+    "vad_stop_secs": 0.2,
+    "vad_confidence": 0.7,
+    "allow_interruptions": true,
+    "kb_top_k": 3,
+    "kb_min_score": 0.2
+  },
+  "all_samples": [
+    {
+      "session": "cf5d7fa9",
+      "sample": 1,
+      "ts": 1797071974.8135004,
+      "turn_end_to_bot_speech_s": 3.579,
+      "user_turn_stopped_at": 1797071971.2407453,
+      "bot_started_at": 1797071974.8135004,
+      "method": "user_turn_end_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 1,
+      "ts": 1797071974.8184874,
+      "server_speech_latency_s": 6.126487,
+      "method": "pipecat_user_silence_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 2,
+      "ts": 1797071986.5688183,
+      "turn_end_to_bot_speech_s": 1.782,
+      "user_turn_stopped_at": 1797071984.7810793,
+      "bot_started_at": 1797071986.5688183,
+      "method": "user_turn_end_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 2,
+      "ts": 1797071986.5708334,
+      "server_speech_latency_s": 4.642301,
+      "method": "pipecat_user_silence_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 3,
+      "ts": 1797071999.8015363,
+      "turn_end_to_bot_speech_s": 3.297,
+      "user_turn_stopped_at": 1797071996.5040112,
+      "bot_started_at": 1797071999.8015363,
+      "method": "user_turn_end_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 3,
+      "ts": 1797071999.8099701,
+      "server_speech_latency_s": 5.475074,
+      "method": "pipecat_user_silence_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 4,
+      "ts": 1797072019.6266105,
+      "turn_end_to_bot_speech_s": 3.125,
+      "user_turn_stopped_at": 1797072016.5090642,
+      "bot_started_at": 1797072019.6266105,
+      "method": "user_turn_end_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 4,
+      "ts": 1797072019.6567595,
+      "server_speech_latency_s": 5.439276,
+      "method": "pipecat_user_silence_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 5,
+      "ts": 1797072043.6346912,
+      "turn_end_to_bot_speech_s": 3.781,
+      "user_turn_stopped_at": 1797072039.8467026,
+      "bot_started_at": 1797072043.6346912,
+      "method": "user_turn_end_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 5,
+      "ts": 1797072043.638709,
+      "server_speech_latency_s": 8.128041,
+      "method": "pipecat_user_silence_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 6,
+      "ts": 1797072065.4333189,
+      "turn_end_to_bot_speech_s": 3.0,
+      "user_turn_stopped_at": 1797072062.4328601,
+      "bot_started_at": 1797072065.4333189,
+      "method": "user_turn_end_to_bot_speech"
+    },
+    {
+      "session": "cf5d7fa9",
+      "sample": 6,
+      "ts": 1797072065.436266,
+      "server_speech_latency_s": 5.126676,
+      "method": "pipecat_user_silence_to_bot_speech"
+    }
+  ],
+  "primary_case_ids": [
+    3,
+    5,
+    9,
+    13,
+    21
+  ],
+  "primary_sample_numbers": [
+    1,
+    2,
+    4,
+    5,
+    6
+  ],
+  "primary_correct": 4,
+  "primary_total": 5,
+  "first_attempt_statistics": {
+    "pipecat_user_silence_to_bot_speech": {
+      "count": 5,
+      "mean_s": 5.8925562,
+      "p90_s": 8.128041,
+      "min_s": 4.642301,
+      "max_s": 8.128041
+    },
+    "user_turn_end_to_bot_speech": {
+      "count": 5,
+      "mean_s": 3.0534,
+      "p90_s": 3.781,
+      "min_s": 1.782,
+      "max_s": 3.781
+    }
+  },
+  "retry_sample_numbers": [
+    3
+  ],
+  "issue": "First commit question was transcribed correctly but the LLM skipped retrieval; guard refused safely. Retry used the tool and succeeded. Next revision requires a tool on first knowledge inference.",
+  "is_final_tuning_round": false
+}

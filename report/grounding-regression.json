@@ -1,0 +1,257 @@
+{
+  "mode": "real_api_text_only_not_micro_or_tts",
+  "pipeline_revision": "grounded_faq_v4",
+  "model": "gpt-4.1-mini",
+  "total": 26,
+  "passed": 26,
+  "results": [
+    {
+      "case_id": 1,
+      "expected_heading": "Khởi tạo kho mã mới bằng git init như thế nào?",
+      "retrieved_headings": [
+        "Khởi tạo kho mã mới bằng git init như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.868
+    },
+    {
+      "case_id": 2,
+      "expected_heading": "Tải bản sao repository bằng git clone như thế nào?",
+      "retrieved_headings": [
+        "Tải bản sao repository bằng git clone như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.879
+    },
+    {
+      "case_id": 3,
+      "expected_heading": "Kiểm tra trạng thái file với git status như thế nào?",
+      "retrieved_headings": [
+        "Kiểm tra trạng thái file với git status như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.763
+    },
+    {
+      "case_id": 4,
+      "expected_heading": "Đưa thay đổi vào staging bằng git add như thế nào?",
+      "retrieved_headings": [
+        "Đưa thay đổi vào staging bằng git add như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.552
+    },
+    {
+      "case_id": 5,
+      "expected_heading": "Lưu thay đổi thành commit bằng lệnh nào?",
+      "retrieved_headings": [
+        "Lưu thay đổi thành commit bằng lệnh nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.247
+    },
+    {
+      "case_id": 6,
+      "expected_heading": "Xem khác biệt chưa staging với git diff như thế nào?",
+      "retrieved_headings": [
+        "Xem khác biệt chưa staging với git diff như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 1.999
+    },
+    {
+      "case_id": 7,
+      "expected_heading": "Xem thay đổi đã staging bằng git diff staged như thế nào?",
+      "retrieved_headings": [
+        "Xem thay đổi đã staging bằng git diff staged như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.038
+    },
+    {
+      "case_id": 8,
+      "expected_heading": "Xem lịch sử commit với git log như thế nào?",
+      "retrieved_headings": [
+        "Xem lịch sử commit với git log như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 1.941
+    },
+    {
+      "case_id": 9,
+      "expected_heading": "Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?",
+      "retrieved_headings": [
+        "Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.271
+    },
+    {
+      "case_id": 10,
+      "expected_heading": "Chuyển sang nhánh có sẵn bằng git switch như thế nào?",
+      "retrieved_headings": [
+        "Chuyển sang nhánh có sẵn bằng git switch như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.088
+    },
+    {
+      "case_id": 11,
+      "expected_heading": "Liệt kê các nhánh cục bộ bằng lệnh nào?",
+      "retrieved_headings": [
+        "Liệt kê các nhánh cục bộ bằng lệnh nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.048
+    },
+    {
+      "case_id": 12,
+      "expected_heading": "Gộp nhánh với git merge như thế nào?",
+      "retrieved_headings": [
+        "Gộp nhánh với git merge như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.647
+    },
+    {
+      "case_id": 13,
+      "expected_heading": "Xử lý xung đột merge conflict như thế nào?",
+      "retrieved_headings": [
+        "Xử lý xung đột merge conflict như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.254
+    },
+    {
+      "case_id": 14,
+      "expected_heading": "Thêm địa chỉ remote origin bằng lệnh nào?",
+      "retrieved_headings": [
+        "Thêm địa chỉ remote origin bằng lệnh nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.151
+    },
+    {
+      "case_id": 15,
+      "expected_heading": "Tải cập nhật remote bằng git fetch khác pull thế nào?",
+      "retrieved_headings": [
+        "Tải cập nhật remote bằng git fetch khác pull thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.145
+    },
+    {
+      "case_id": 16,
+      "expected_heading": "Cập nhật nhánh hiện tại bằng git pull như thế nào?",
+      "retrieved_headings": [
+        "Cập nhật nhánh hiện tại bằng git pull như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.15
+    },
+    {
+      "case_id": 17,
+      "expected_heading": "Gửi commit lên remote bằng git push như thế nào?",
+      "retrieved_headings": [
+        "Gửi commit lên remote bằng git push như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.231
+    },
+    {
+      "case_id": 18,
+      "expected_heading": "Bỏ chọn file đã add bằng git restore staged như thế nào?",
+      "retrieved_headings": [
+        "Bỏ chọn file đã add bằng git restore staged như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.239
+    },
+    {
+      "case_id": 19,
+      "expected_heading": "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?",
+      "retrieved_headings": [
+        "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.496
+    },
+    {
+      "case_id": 20,
+      "expected_heading": "Bỏ qua file bằng gitignore có tác dụng gì?",
+      "retrieved_headings": [
+        "Bỏ qua file bằng gitignore có tác dụng gì?"
+      ],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 4.112
+    },
+    {
+      "case_id": 21,
+      "expected_heading": null,
+      "retrieved_headings": [],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 4.726
+    },
+    {
+      "case_id": 22,
+      "expected_heading": null,
+      "retrieved_headings": [],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 1.805
+    },
+    {
+      "case_id": 23,
+      "expected_heading": null,
+      "retrieved_headings": [],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 1.845
+    },
+    {
+      "case_id": 24,
+      "expected_heading": null,
+      "retrieved_headings": [],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.249
+    },
+    {
+      "case_id": 25,
+      "expected_heading": null,
+      "retrieved_headings": [],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 1.74
+    },
+    {
+      "case_id": 26,
+      "expected_heading": null,
+      "retrieved_headings": [],
+      "passed": true,
+      "guard_replaced_model_text": true,
+      "text_api_duration_s": 2.054
+    }
+  ]
+}

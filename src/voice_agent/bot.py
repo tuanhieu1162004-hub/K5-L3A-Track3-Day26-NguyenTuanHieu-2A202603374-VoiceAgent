@@ -30,7 +30,13 @@ from pipecat.turns.user_mute.always_user_mute_strategy import AlwaysUserMuteStra
 from pipecat.workers.runner import WorkerRunner
 
 from .config import AgentConfig, load_config
+from .grounding import GroundingState, build_grounding_processors
 from .knowledge import KnowledgeBase
+from .measurements import (
+    SessionMeasurements,
+    build_latency_observer,
+    build_turn_latency_observer,
+)
 from .prompts import build_system_prompt
 from .services import build_llm, build_stt, build_tts, build_vad
 from .tools import SEARCH_KNOWLEDGE, knowledge_tool_schema, make_knowledge_handler
@@ -40,13 +46,21 @@ from .transcript import TranscriptLogger
 async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: AgentConfig):
     session_id = uuid.uuid4().hex[:8]
     transcript = TranscriptLogger(session_id)
+    measurements = SessionMeasurements(
+        session_id,
+        cfg,
+        profile=os.environ.get("AGENT_TEST_PROFILE", "manual"),
+        transcript=transcript,
+    )
     kb = KnowledgeBase.from_file(cfg.knowledge_path)
     logger.info("Session {} | KB {} mục | {}", session_id, len(kb), cfg.summary())
 
     stt = build_stt(cfg)
     llm = build_llm(cfg, build_system_prompt(cfg))
     tts = build_tts(cfg)
-    llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg))
+    grounding = GroundingState(cfg)
+    turn_tracker, answer_guard = build_grounding_processors(grounding)
+    llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg, grounding.accept))
 
     context = LLMContext(tools=ToolsSchema(standard_tools=[knowledge_tool_schema()]))
     user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
@@ -63,7 +77,9 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
             transport.input(),
             stt,
             user_aggregator,
+            turn_tracker,
             llm,
+            answer_guard,
             tts,
             transport.output(),
             assistant_aggregator,
@@ -74,6 +90,10 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
         pipeline,
         # enable_metrics: log TTFB/processing time của STT, LLM, TTS -> dùng cho bảng latency.
         params=PipelineParams(enable_metrics=True, enable_usage_metrics=True),
+        observers=[
+            build_latency_observer(measurements),
+            build_turn_latency_observer(measurements),
+        ],
     )
     runner = WorkerRunner(handle_sigint=runner_args.handle_sigint)
     await runner.add_workers(worker)

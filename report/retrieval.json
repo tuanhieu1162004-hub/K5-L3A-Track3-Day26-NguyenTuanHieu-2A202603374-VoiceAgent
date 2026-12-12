@@ -1,0 +1,575 @@
+{
+  "python": "3.11.9",
+  "kb_entries": 20,
+  "cases": 26,
+  "out_of_scope": 6,
+  "runs": [
+    {
+      "min_score": 0.1,
+      "accuracy": 0.9615384615384616,
+      "passed": 25,
+      "results": [
+        {
+          "question": "Dự án mới tinh thì khởi tạo kho mã sao nhỉ?",
+          "expected": "Khởi tạo kho mã mới bằng git init như thế nào?",
+          "got": "Khởi tạo kho mã mới bằng git init như thế nào?",
+          "score": 0.46219884052290977,
+          "passed": true
+        },
+        {
+          "question": "Em muốn tải bản sao repository về máy",
+          "expected": "Tải bản sao repository bằng git clone như thế nào?",
+          "got": "Tải bản sao repository bằng git clone như thế nào?",
+          "score": 0.3937418221209349,
+          "passed": true
+        },
+        {
+          "question": "kiem tra trang thai file",
+          "expected": "Kiểm tra trạng thái file với git status như thế nào?",
+          "got": "Kiểm tra trạng thái file với git status như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Đưa thay đổi vào staging trước khi lưu thì làm sao?",
+          "expected": "Đưa thay đổi vào staging bằng git add như thế nào?",
+          "got": "Đưa thay đổi vào staging bằng git add như thế nào?",
+          "score": 0.6750198458891968,
+          "passed": true
+        },
+        {
+          "question": "Mình cần lưu thay đổi thành commit",
+          "expected": "Lưu thay đổi thành commit bằng lệnh nào?",
+          "got": "Lưu thay đổi thành commit bằng lệnh nào?",
+          "score": 0.78911910975482,
+          "passed": true
+        },
+        {
+          "question": "xem khac biet chua staging",
+          "expected": "Xem khác biệt chưa staging với git diff như thế nào?",
+          "got": "Xem khác biệt chưa staging với git diff như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Xem phần đã staging trước khi lưu được không?",
+          "expected": "Xem thay đổi đã staging bằng git diff staged như thế nào?",
+          "got": "Xem thay đổi đã staging bằng git diff staged như thế nào?",
+          "score": 0.42124384620528477,
+          "passed": true
+        },
+        {
+          "question": "Làm sao xem lịch sử commit gọn một dòng?",
+          "expected": "Xem lịch sử commit với git log như thế nào?",
+          "got": "Xem lịch sử commit với git log như thế nào?",
+          "score": 0.7770108607385493,
+          "passed": true
+        },
+        {
+          "question": "Tôi cần tạo nhánh mới rồi chuyển sang luôn",
+          "expected": "Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?",
+          "got": "Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?",
+          "score": 0.48216957431442686,
+          "passed": true
+        },
+        {
+          "question": "chuyen sang nhanh co san",
+          "expected": "Chuyển sang nhánh có sẵn bằng git switch như thế nào?",
+          "got": "Chuyển sang nhánh có sẵn bằng git switch như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Liệt kê các nhánh cục bộ giúp em",
+          "expected": "Liệt kê các nhánh cục bộ bằng lệnh nào?",
+          "got": "Liệt kê các nhánh cục bộ bằng lệnh nào?",
+          "score": 0.7851793634091152,
+          "passed": true
+        },
+        {
+          "question": "Muốn gộp nhánh tính năng vào main thì làm thế nào?",
+          "expected": "Gộp nhánh với git merge như thế nào?",
+          "got": "Gộp nhánh với git merge như thế nào?",
+          "score": 0.624864875336768,
+          "passed": true
+        },
+        {
+          "question": "Bị xung đột merge conflict thì xử lý sao?",
+          "expected": "Xử lý xung đột merge conflict như thế nào?",
+          "got": "Xử lý xung đột merge conflict như thế nào?",
+          "score": 0.774183478462043,
+          "passed": true
+        },
+        {
+          "question": "Thêm địa chỉ remote origin vào dự án",
+          "expected": "Thêm địa chỉ remote origin bằng lệnh nào?",
+          "got": "Thêm địa chỉ remote origin bằng lệnh nào?",
+          "score": 0.5360878606394719,
+          "passed": true
+        },
+        {
+          "question": "git fetch có tự gộp thay đổi không?",
+          "expected": "Tải cập nhật remote bằng git fetch khác pull thế nào?",
+          "got": "Tải cập nhật remote bằng git fetch khác pull thế nào?",
+          "score": 0.7046103816263103,
+          "passed": true
+        },
+        {
+          "question": "git pull ff only cập nhật nhánh ra sao?",
+          "expected": "Cập nhật nhánh hiện tại bằng git pull như thế nào?",
+          "got": "Cập nhật nhánh hiện tại bằng git pull như thế nào?",
+          "score": 0.759737650593392,
+          "passed": true
+        },
+        {
+          "question": "gui commit len remote",
+          "expected": "Gửi commit lên remote bằng git push như thế nào?",
+          "got": "Gửi commit lên remote bằng git push như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Bỏ chọn file đã add mà giữ nội dung sửa được không?",
+          "expected": "Bỏ chọn file đã add bằng git restore staged như thế nào?",
+          "got": "Bỏ chọn file đã add bằng git restore staged như thế nào?",
+          "score": 0.6575612042475282,
+          "passed": true
+        },
+        {
+          "question": "Loại bỏ sửa đổi chưa lưu trong một file",
+          "expected": "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?",
+          "got": "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?",
+          "score": 0.7825436137844075,
+          "passed": true
+        },
+        {
+          "question": "gitignore có bỏ qua file đã được theo dõi không?",
+          "expected": "Bỏ qua file bằng gitignore có tác dụng gì?",
+          "got": "Bỏ qua file bằng gitignore có tác dụng gì?",
+          "score": 0.7414062068398158,
+          "passed": true
+        },
+        {
+          "question": "Giá vàng hôm nay bao nhiêu?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "Ngày mai trời có mưa không?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "Nấu phở bò mất mấy tiếng?",
+          "expected": null,
+          "got": "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?",
+          "score": 0.10940357655042073,
+          "passed": false
+        },
+        {
+          "question": "Học phí đại học kỳ này bao nhiêu?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "GitHub Actions tính tiền runner thế nào?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "git rebase interactive squash hoạt động thế nào?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "min_score": 0.2,
+      "accuracy": 1.0,
+      "passed": 26,
+      "results": [
+        {
+          "question": "Dự án mới tinh thì khởi tạo kho mã sao nhỉ?",
+          "expected": "Khởi tạo kho mã mới bằng git init như thế nào?",
+          "got": "Khởi tạo kho mã mới bằng git init như thế nào?",
+          "score": 0.46219884052290977,
+          "passed": true
+        },
+        {
+          "question": "Em muốn tải bản sao repository về máy",
+          "expected": "Tải bản sao repository bằng git clone như thế nào?",
+          "got": "Tải bản sao repository bằng git clone như thế nào?",
+          "score": 0.3937418221209349,
+          "passed": true
+        },
+        {
+          "question": "kiem tra trang thai file",
+          "expected": "Kiểm tra trạng thái file với git status như thế nào?",
+          "got": "Kiểm tra trạng thái file với git status như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Đưa thay đổi vào staging trước khi lưu thì làm sao?",
+          "expected": "Đưa thay đổi vào staging bằng git add như thế nào?",
+          "got": "Đưa thay đổi vào staging bằng git add như thế nào?",
+          "score": 0.6750198458891968,
+          "passed": true
+        },
+        {
+          "question": "Mình cần lưu thay đổi thành commit",
+          "expected": "Lưu thay đổi thành commit bằng lệnh nào?",
+          "got": "Lưu thay đổi thành commit bằng lệnh nào?",
+          "score": 0.78911910975482,
+          "passed": true
+        },
+        {
+          "question": "xem khac biet chua staging",
+          "expected": "Xem khác biệt chưa staging với git diff như thế nào?",
+          "got": "Xem khác biệt chưa staging với git diff như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Xem phần đã staging trước khi lưu được không?",
+          "expected": "Xem thay đổi đã staging bằng git diff staged như thế nào?",
+          "got": "Xem thay đổi đã staging bằng git diff staged như thế nào?",
+          "score": 0.42124384620528477,
+          "passed": true
+        },
+        {
+          "question": "Làm sao xem lịch sử commit gọn một dòng?",
+          "expected": "Xem lịch sử commit với git log như thế nào?",
+          "got": "Xem lịch sử commit với git log như thế nào?",
+          "score": 0.7770108607385493,
+          "passed": true
+        },
+        {
+          "question": "Tôi cần tạo nhánh mới rồi chuyển sang luôn",
+          "expected": "Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?",
+          "got": "Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?",
+          "score": 0.48216957431442686,
+          "passed": true
+        },
+        {
+          "question": "chuyen sang nhanh co san",
+          "expected": "Chuyển sang nhánh có sẵn bằng git switch như thế nào?",
+          "got": "Chuyển sang nhánh có sẵn bằng git switch như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Liệt kê các nhánh cục bộ giúp em",
+          "expected": "Liệt kê các nhánh cục bộ bằng lệnh nào?",
+          "got": "Liệt kê các nhánh cục bộ bằng lệnh nào?",
+          "score": 0.7851793634091152,
+          "passed": true
+        },
+        {
+          "question": "Muốn gộp nhánh tính năng vào main thì làm thế nào?",
+          "expected": "Gộp nhánh với git merge như thế nào?",
+          "got": "Gộp nhánh với git merge như thế nào?",
+          "score": 0.624864875336768,
+          "passed": true
+        },
+        {
+          "question": "Bị xung đột merge conflict thì xử lý sao?",
+          "expected": "Xử lý xung đột merge conflict như thế nào?",
+          "got": "Xử lý xung đột merge conflict như thế nào?",
+          "score": 0.774183478462043,
+          "passed": true
+        },
+        {
+          "question": "Thêm địa chỉ remote origin vào dự án",
+          "expected": "Thêm địa chỉ remote origin bằng lệnh nào?",
+          "got": "Thêm địa chỉ remote origin bằng lệnh nào?",
+          "score": 0.5360878606394719,
+          "passed": true
+        },
+        {
+          "question": "git fetch có tự gộp thay đổi không?",
+          "expected": "Tải cập nhật remote bằng git fetch khác pull thế nào?",
+          "got": "Tải cập nhật remote bằng git fetch khác pull thế nào?",
+          "score": 0.7046103816263103,
+          "passed": true
+        },
+        {
+          "question": "git pull ff only cập nhật nhánh ra sao?",
+          "expected": "Cập nhật nhánh hiện tại bằng git pull như thế nào?",
+          "got": "Cập nhật nhánh hiện tại bằng git pull như thế nào?",
+          "score": 0.759737650593392,
+          "passed": true
+        },
+        {
+          "question": "gui commit len remote",
+          "expected": "Gửi commit lên remote bằng git push như thế nào?",
+          "got": "Gửi commit lên remote bằng git push như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Bỏ chọn file đã add mà giữ nội dung sửa được không?",
+          "expected": "Bỏ chọn file đã add bằng git restore staged như thế nào?",
+          "got": "Bỏ chọn file đã add bằng git restore staged như thế nào?",
+          "score": 0.6575612042475282,
+          "passed": true
+        },
+        {
+          "question": "Loại bỏ sửa đổi chưa lưu trong một file",
+          "expected": "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?",
+          "got": "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?",
+          "score": 0.7825436137844075,
+          "passed": true
+        },
+        {
+          "question": "gitignore có bỏ qua file đã được theo dõi không?",
+          "expected": "Bỏ qua file bằng gitignore có tác dụng gì?",
+          "got": "Bỏ qua file bằng gitignore có tác dụng gì?",
+          "score": 0.7414062068398158,
+          "passed": true
+        },
+        {
+          "question": "Giá vàng hôm nay bao nhiêu?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "Ngày mai trời có mưa không?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "Nấu phở bò mất mấy tiếng?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "Học phí đại học kỳ này bao nhiêu?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "GitHub Actions tính tiền runner thế nào?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "git rebase interactive squash hoạt động thế nào?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "min_score": 0.4,
+      "accuracy": 0.9615384615384616,
+      "passed": 25,
+      "results": [
+        {
+          "question": "Dự án mới tinh thì khởi tạo kho mã sao nhỉ?",
+          "expected": "Khởi tạo kho mã mới bằng git init như thế nào?",
+          "got": "Khởi tạo kho mã mới bằng git init như thế nào?",
+          "score": 0.46219884052290977,
+          "passed": true
+        },
+        {
+          "question": "Em muốn tải bản sao repository về máy",
+          "expected": "Tải bản sao repository bằng git clone như thế nào?",
+          "got": null,
+          "score": 0.0,
+          "passed": false
+        },
+        {
+          "question": "kiem tra trang thai file",
+          "expected": "Kiểm tra trạng thái file với git status như thế nào?",
+          "got": "Kiểm tra trạng thái file với git status như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Đưa thay đổi vào staging trước khi lưu thì làm sao?",
+          "expected": "Đưa thay đổi vào staging bằng git add như thế nào?",
+          "got": "Đưa thay đổi vào staging bằng git add như thế nào?",
+          "score": 0.6750198458891968,
+          "passed": true
+        },
+        {
+          "question": "Mình cần lưu thay đổi thành commit",
+          "expected": "Lưu thay đổi thành commit bằng lệnh nào?",
+          "got": "Lưu thay đổi thành commit bằng lệnh nào?",
+          "score": 0.78911910975482,
+          "passed": true
+        },
+        {
+          "question": "xem khac biet chua staging",
+          "expected": "Xem khác biệt chưa staging với git diff như thế nào?",
+          "got": "Xem khác biệt chưa staging với git diff như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Xem phần đã staging trước khi lưu được không?",
+          "expected": "Xem thay đổi đã staging bằng git diff staged như thế nào?",
+          "got": "Xem thay đổi đã staging bằng git diff staged như thế nào?",
+          "score": 0.42124384620528477,
+          "passed": true
+        },
+        {
+          "question": "Làm sao xem lịch sử commit gọn một dòng?",
+          "expected": "Xem lịch sử commit với git log như thế nào?",
+          "got": "Xem lịch sử commit với git log như thế nào?",
+          "score": 0.7770108607385493,
+          "passed": true
+        },
+        {
+          "question": "Tôi cần tạo nhánh mới rồi chuyển sang luôn",
+          "expected": "Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?",
+          "got": "Tạo nhánh mới và chuyển sang bằng git switch c như thế nào?",
+          "score": 0.48216957431442686,
+          "passed": true
+        },
+        {
+          "question": "chuyen sang nhanh co san",
+          "expected": "Chuyển sang nhánh có sẵn bằng git switch như thế nào?",
+          "got": "Chuyển sang nhánh có sẵn bằng git switch như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Liệt kê các nhánh cục bộ giúp em",
+          "expected": "Liệt kê các nhánh cục bộ bằng lệnh nào?",
+          "got": "Liệt kê các nhánh cục bộ bằng lệnh nào?",
+          "score": 0.7851793634091152,
+          "passed": true
+        },
+        {
+          "question": "Muốn gộp nhánh tính năng vào main thì làm thế nào?",
+          "expected": "Gộp nhánh với git merge như thế nào?",
+          "got": "Gộp nhánh với git merge như thế nào?",
+          "score": 0.624864875336768,
+          "passed": true
+        },
+        {
+          "question": "Bị xung đột merge conflict thì xử lý sao?",
+          "expected": "Xử lý xung đột merge conflict như thế nào?",
+          "got": "Xử lý xung đột merge conflict như thế nào?",
+          "score": 0.774183478462043,
+          "passed": true
+        },
+        {
+          "question": "Thêm địa chỉ remote origin vào dự án",
+          "expected": "Thêm địa chỉ remote origin bằng lệnh nào?",
+          "got": "Thêm địa chỉ remote origin bằng lệnh nào?",
+          "score": 0.5360878606394719,
+          "passed": true
+        },
+        {
+          "question": "git fetch có tự gộp thay đổi không?",
+          "expected": "Tải cập nhật remote bằng git fetch khác pull thế nào?",
+          "got": "Tải cập nhật remote bằng git fetch khác pull thế nào?",
+          "score": 0.7046103816263103,
+          "passed": true
+        },
+        {
+          "question": "git pull ff only cập nhật nhánh ra sao?",
+          "expected": "Cập nhật nhánh hiện tại bằng git pull như thế nào?",
+          "got": "Cập nhật nhánh hiện tại bằng git pull như thế nào?",
+          "score": 0.759737650593392,
+          "passed": true
+        },
+        {
+          "question": "gui commit len remote",
+          "expected": "Gửi commit lên remote bằng git push như thế nào?",
+          "got": "Gửi commit lên remote bằng git push như thế nào?",
+          "score": 1.0,
+          "passed": true
+        },
+        {
+          "question": "Bỏ chọn file đã add mà giữ nội dung sửa được không?",
+          "expected": "Bỏ chọn file đã add bằng git restore staged như thế nào?",
+          "got": "Bỏ chọn file đã add bằng git restore staged như thế nào?",
+          "score": 0.6575612042475282,
+          "passed": true
+        },
+        {
+          "question": "Loại bỏ sửa đổi chưa lưu trong một file",
+          "expected": "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?",
+          "got": "Loại bỏ sửa đổi chưa lưu bằng git restore như thế nào?",
+          "score": 0.7825436137844075,
+          "passed": true
+        },
+        {
+          "question": "gitignore có bỏ qua file đã được theo dõi không?",
+          "expected": "Bỏ qua file bằng gitignore có tác dụng gì?",
+          "got": "Bỏ qua file bằng gitignore có tác dụng gì?",
+          "score": 0.7414062068398158,
+          "passed": true
+        },
+        {
+          "question": "Giá vàng hôm nay bao nhiêu?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "Ngày mai trời có mưa không?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "Nấu phở bò mất mấy tiếng?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "Học phí đại học kỳ này bao nhiêu?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "GitHub Actions tính tiền runner thế nào?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        },
+        {
+          "question": "git rebase interactive squash hoạt động thế nào?",
+          "expected": null,
+          "got": null,
+          "score": 0.0,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

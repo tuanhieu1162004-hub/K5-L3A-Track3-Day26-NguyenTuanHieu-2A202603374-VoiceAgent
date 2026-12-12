@@ -1,5 +1,37 @@
 # Day 26 — Multimodal 2: Voice Agent hỏi đáp
 
+[![quality](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions/workflows/quality.yml/badge.svg)](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions/workflows/quality.yml)
+
+## Bài thực hiện: Git Buddy
+
+Voice agent tiếng Việt hướng dẫn Git cơ bản cho người mới. KB có **20 mục** diễn giải từ
+[tài liệu chính thức Git](https://git-scm.com/docs), có nguồn từng mục. Bộ đánh giá gồm
+**26 câu**, trong đó **6 câu ngoài phạm vi**; retrieval đã chạy đạt **26/26 (100%)**
+với `KB_MIN_SCORE=0.2`.
+
+Tên, persona và lời chào đã tùy chỉnh trong `.env.example`. Sau khi cài môi trường, copy
+thành `.env` nếu chưa có rồi điền key cục bộ. Windows có thể chạy
+`.\scripts\run-profile.ps1 -Profile baseline` (hoặc `patient`, `concise`).
+
+Xem [kiến trúc](ARCHITECTURE.md), [đánh giá](docs/EVALUATION.md),
+[quy trình kiểm thử giọng nói](docs/VOICE_RUNBOOK.md) và [báo cáo](report/README.md).
+Đã đo lại **3 cấu hình bằng micro**, mỗi cấu hình đạt **5/5**, chọn baseline và hoàn tất
+**26 câu** trên bản v4. Kết quả cuối **26/26**, gồm lượt gitignore nói lại đúng theo yêu cầu
+người thử; kết quả lần đầu **25/26 (96.2%)** được giữ riêng. Độ trễ TB phía server của bộ
+cuối **5.041s**, p90 **6.433s**, chưa gồm mạng/bộ đệm phát tiếng phía client.
+Video demo thật đã có link trong báo cáo. Không dùng lượt nói lại để ghi điểm lần đầu.
+
+Đã bổ sung [bài nâng cao C — đo và thống kê latency tự động](docs/advanced/latency.md):
+observer, metric trong transcript, CLI mean/p90, test và số liệu trước/sau. Method từ
+UserStoppedSpeakingFrame tới BotStartedSpeakingFrame trên bộ cuối có mean **3.313s**,
+p90 **3.922s**. Chạy offline: `voice-agent latency report/latency-evaluation.jsonl`.
+
+Bản sửa thêm `STT_PROMPT` cho thuật ngữ Git và guard chỉ phát nội dung KB đã truy xuất.
+Hồi quy API văn bản v4 đạt **26/26**, tách khỏi micro. Kết quả trước sửa v1 **22/26**
+được giữ để đối chiếu; không tuyên bố cải thiện tốc độ khi mean sau sửa tăng.
+
+---
+
 Track 3A / 3B · Voice model & agent
 
 | | |
@@ -31,7 +63,7 @@ flowchart LR
     MIC(["🎙️ Người dùng nói"]) --> VAD["⏱️ VAD<br/>đã nói xong chưa?"]
     VAD --> STT["📝 STT<br/>giọng nói → chữ"]
     STT --> LLM["🧠 LLM<br/>suy nghĩ + trả lời"]
-    LLM --> TTS["🗣️ TTS<br/>chữ → giọng nói"]
+    LLM --> GUARD["Giữ câu trả lời theo KB"] --> TTS["🗣️ TTS<br/>chữ → giọng nói"]
     TTS --> SPK(["🔊 Người dùng nghe"])
     LLM <-->|"tool<br/>search_knowledge"| KB[("📚 knowledge/faq.md")]
     LLM -.->|"ghi lượt"| LOG[("logs/transcript-*.jsonl")]
@@ -59,13 +91,14 @@ sequenceDiagram
     participant K as 📚 Knowledge base
     participant T as TTS
 
-    U->>V: "Thư viện mở cửa mấy giờ?"
+    U->>V: "Kiểm tra trạng thái file thì dùng lệnh gì?"
     Note over V: chờ im lặng VAD_STOP_SECS (0.2s)
     V->>S: đoạn âm thanh
-    S->>L: "thư viện mở cửa mấy giờ"
-    L->>K: search_knowledge("giờ mở cửa thư viện")
-    K-->>L: found=true · "8h–21h các ngày trong tuần"
-    L->>T: "Thư viện mở từ 8 giờ sáng đến 9 giờ tối."
+    S->>L: "Kiểm tra trạng thái file thì dùng lệnh gì?"
+    L->>K: search_knowledge("git status trạng thái file")
+    K-->>L: found=true · câu trả lời Git status trong FAQ
+    Note over L,T: Guard giữ nguyên câu FAQ, không phát kiến thức bổ sung
+    L->>T: "Chạy git status để xem trạng thái file trước khi lưu thay đổi."
     T-->>U: 🔊 phát giọng nói
     Note over U,T: Câu ngoài tài liệu → found=false → "Xin lỗi, mình chưa có thông tin này."
 ```
@@ -80,8 +113,8 @@ Yêu cầu Python 3.11–3.14, trình duyệt Chrome/Edge có micro, và **một
 macOS / Linux (bash):
 
 ```bash
-git clone https://github.com/VinUni-AI20k/K5-L3-Track3-Day26-Voice-Agent.git
-cd K5-L3-Track3-Day26-Voice-Agent
+git clone https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent.git
+cd K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e ".[dev]"
@@ -91,8 +124,8 @@ cp .env.example .env
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/VinUni-AI20k/K5-L3-Track3-Day26-Voice-Agent.git
-cd K5-L3-Track3-Day26-Voice-Agent
+git clone https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent.git
+cd K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
@@ -117,7 +150,8 @@ voice-agent run
 ```
 
 Mở <http://localhost:7860/client>, bấm **Connect**, cho phép micro và nói thử:
-*"Voice agent là gì?"*, *"Làm sao để giảm độ trễ?"*, *"Giá vàng hôm nay bao nhiêu?"*.
+*"Kiểm tra trạng thái file dùng lệnh gì?"*, *"Mình cần lưu thay đổi thành commit"*,
+*"Giá vàng hôm nay bao nhiêu?"*.
 
 Transcript mỗi phiên được ghi tại `logs/transcript-<session>.jsonl`. Log terminal in
 `TTFB` của STT/LLM/TTS — dùng để điền bảng latency.
@@ -125,8 +159,9 @@ Transcript mỗi phiên được ghi tại `logs/transcript-<session>.jsonl`. Lo
 Lệnh offline hữu ích (không cần mic, không gọi API):
 
 ```bash
-voice-agent ask "độ trễ là gì"     # xem tool search_knowledge trả gì
+voice-agent ask "kiểm tra trạng thái file"  # xem tool search_knowledge trả gì
 voice-agent eval                   # retrieval accuracy trên eval/questions.json
+voice-agent latency report/voice-evaluation.json  # mean/p90 của 26 lượt đã đánh giá
 ```
 
 ## 3. Tuỳ chỉnh bằng `.env`
@@ -136,7 +171,7 @@ voice-agent eval                   # retrieval accuracy trên eval/questions.jso
 | Agent | `AGENT_NAME`, `AGENT_PERSONA`, `AGENT_GREETING`, `AGENT_LANGUAGE` | Tên, tính cách, câu chào, ngôn ngữ |
 | Kiến thức | `KNOWLEDGE_PATH`, `KB_TOP_K`, `KB_MIN_SCORE` | File tài liệu, số kết quả, ngưỡng "tìm thấy" |
 | LLM | `LLM_PROVIDER` (`openai`/`anthropic`), `LLM_MODEL`, `LLM_BASE_URL`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS` | `LLM_BASE_URL` dùng cho endpoint tương thích OpenAI (Groq, OpenRouter, Ollama…) |
-| STT | `STT_PROVIDER` (`openai`/`deepgram`), `STT_MODEL` | Nhận dạng giọng nói |
+| STT | `STT_PROVIDER` (`openai`/`deepgram`), `STT_MODEL`, `STT_PROMPT` (OpenAI) | Nhận dạng giọng nói, gợi ý thuật ngữ |
 | TTS | `TTS_PROVIDER` (`openai`/`cartesia`), `TTS_MODEL`, `TTS_VOICE`, `TTS_SPEED`, `TTS_INSTRUCTIONS` | Giọng đọc |
 | Turn-taking | `VAD_STOP_SECS`, `VAD_CONFIDENCE`, `ALLOW_INTERRUPTIONS` | Khi nào coi là nói xong, có cho ngắt lời không |
 
@@ -154,7 +189,9 @@ src/voice_agent/
 ├── services.py    # factory STT / LLM / TTS / VAD theo provider
 ├── bot.py         # pipeline Pipecat + transcript
 ├── evaluation.py  # đánh giá retrieval offline
-└── cli.py         # voice-agent check | ask | eval | run | submission-check
+├── measurements.py # ghi cấu hình, observer latency và metric trong transcript
+├── latency.py     # đọc số đo, loại bản sao, thống kê mean/p90
+└── cli.py         # check | ask | eval | latency | run | submission-check
 knowledge/faq.md   # tài liệu — bạn thay bằng domain của mình
 eval/questions.json
 ARCHITECTURE.md    # bạn hoàn thiện

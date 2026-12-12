@@ -23,4 +23,8 @@ jobs:
       - name: Retrieval eval (offline)
         run: voice-agent eval
         env:
-          OPENAI_API_KEY: sk-ci-placeholder-not-used
+          OPENAI_API_KEY: replace_me
+      - name: Submission checklist (offline)
+        run: voice-agent submission-check
+      - name: Recorded latency statistics (offline)
+        run: voice-agent latency report/voice-evaluation.json

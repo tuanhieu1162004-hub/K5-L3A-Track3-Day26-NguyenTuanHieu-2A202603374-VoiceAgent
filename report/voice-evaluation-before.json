@@ -1,0 +1,484 @@
+{
+  "profile": "baseline",
+  "method": "First voice attempt for each eval topic on verified baseline sessions; partial answers do not count as fully correct. Retries preserved in local transcripts and evaluation notes.",
+  "correct": 22,
+  "partial": 2,
+  "incorrect": 2,
+  "total": 26,
+  "accuracy": 0.8461538461538461,
+  "server_latency_samples": 26,
+  "mean_server_speech_latency_s": 4.712973730769231,
+  "browser_playback_delay_included": false,
+  "results": [
+    {
+      "case_id": 1,
+      "session": "12d25284",
+      "response_pair_number": 1,
+      "user_record_timestamps": [
+        1797068006.477
+      ],
+      "assistant_record_timestamp": 1797068021.358,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "12d25284",
+        "sample": 1,
+        "ts": 1797068010.2621646,
+        "server_speech_latency_s": 5.462956,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 2,
+      "session": "12d25284",
+      "response_pair_number": 2,
+      "user_record_timestamps": [
+        1797068030.762
+      ],
+      "assistant_record_timestamp": 1797068034.739,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "12d25284",
+        "sample": 2,
+        "ts": 1797068034.2418206,
+        "server_speech_latency_s": 6.685093,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 3,
+      "session": "01127c15",
+      "response_pair_number": 1,
+      "user_record_timestamps": [
+        1797067345.239
+      ],
+      "assistant_record_timestamp": 1797067354.884,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "01127c15",
+        "sample": 1,
+        "ts": 1797067348.6028519,
+        "server_speech_latency_s": 4.842949,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 4,
+      "session": "e274245b",
+      "response_pair_number": 3,
+      "user_record_timestamps": [
+        1797068124.137
+      ],
+      "assistant_record_timestamp": 1797068142.734,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "e274245b",
+        "sample": 3,
+        "ts": 1797068127.9764116,
+        "server_speech_latency_s": 4.948407,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 5,
+      "session": "01127c15",
+      "response_pair_number": 2,
+      "user_record_timestamps": [
+        1797067358.664
+      ],
+      "assistant_record_timestamp": 1797067370.777,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "01127c15",
+        "sample": 2,
+        "ts": 1797067360.8560324,
+        "server_speech_latency_s": 3.418031,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 6,
+      "session": "e274245b",
+      "response_pair_number": 4,
+      "user_record_timestamps": [
+        1797068151.827
+      ],
+      "assistant_record_timestamp": 1797068166.711,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "e274245b",
+        "sample": 4,
+        "ts": 1797068155.2814507,
+        "server_speech_latency_s": 6.652194,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 7,
+      "session": "e274245b",
+      "response_pair_number": 5,
+      "user_record_timestamps": [
+        1797068174.373
+      ],
+      "assistant_record_timestamp": 1797068187.055,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "e274245b",
+        "sample": 5,
+        "ts": 1797068176.455158,
+        "server_speech_latency_s": 5.286705,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 8,
+      "session": "e274245b",
+      "response_pair_number": 6,
+      "user_record_timestamps": [
+        1797068192.138
+      ],
+      "assistant_record_timestamp": 1797068204.973,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "e274245b",
+        "sample": 6,
+        "ts": 1797068195.5913296,
+        "server_speech_latency_s": 4.902009,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 9,
+      "session": "01127c15",
+      "response_pair_number": 3,
+      "user_record_timestamps": [
+        1797067376.123
+      ],
+      "assistant_record_timestamp": 1797067387.219,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "01127c15",
+        "sample": 3,
+        "ts": 1797067378.9814603,
+        "server_speech_latency_s": 6.063758,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 10,
+      "session": "e274245b",
+      "response_pair_number": 7,
+      "user_record_timestamps": [
+        1797068208.722
+      ],
+      "assistant_record_timestamp": 1797068221.139,
+      "assistant_interrupted": false,
+      "grade": "partial",
+      "server_latency_sample": {
+        "session": "e274245b",
+        "sample": 7,
+        "ts": 1797068210.7695167,
+        "server_speech_latency_s": 3.803219,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 11,
+      "session": "0aa5dbc5",
+      "response_pair_number": 1,
+      "user_record_timestamps": [
+        1797068318.202
+      ],
+      "assistant_record_timestamp": 1797068325.722,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 1,
+        "ts": 1797068321.60831,
+        "server_speech_latency_s": 4.509773,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 12,
+      "session": "0aa5dbc5",
+      "response_pair_number": 2,
+      "user_record_timestamps": [
+        1797068331.498
+      ],
+      "assistant_record_timestamp": 1797068340.384,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 2,
+        "ts": 1797068334.4325123,
+        "server_speech_latency_s": 4.284945,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 13,
+      "session": "01127c15",
+      "response_pair_number": 4,
+      "user_record_timestamps": [
+        1797067392.599
+      ],
+      "assistant_record_timestamp": 1797067409.682,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "01127c15",
+        "sample": 4,
+        "ts": 1797067395.6788633,
+        "server_speech_latency_s": 4.158708,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 14,
+      "session": "0aa5dbc5",
+      "response_pair_number": 3,
+      "user_record_timestamps": [
+        1797068346.156
+      ],
+      "assistant_record_timestamp": 1797068356.588,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 3,
+        "ts": 1797068349.6326933,
+        "server_speech_latency_s": 5.255399,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 15,
+      "session": "0aa5dbc5",
+      "response_pair_number": 4,
+      "user_record_timestamps": [
+        1797068363.88
+      ],
+      "assistant_record_timestamp": 1797068374.304,
+      "assistant_interrupted": false,
+      "grade": "incorrect",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 4,
+        "ts": 1797068366.6413846,
+        "server_speech_latency_s": 4.021715,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 16,
+      "session": "0aa5dbc5",
+      "response_pair_number": 7,
+      "user_record_timestamps": [
+        1797068421.389
+      ],
+      "assistant_record_timestamp": 1797068433.4,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 7,
+        "ts": 1797068424.9932272,
+        "server_speech_latency_s": 6.816067,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 17,
+      "session": "0aa5dbc5",
+      "response_pair_number": 8,
+      "user_record_timestamps": [
+        1797068437.989
+      ],
+      "assistant_record_timestamp": 1797068445.797,
+      "assistant_interrupted": true,
+      "grade": "incorrect",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 8,
+        "ts": 1797068441.0212445,
+        "server_speech_latency_s": 4.500598,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 18,
+      "session": "0aa5dbc5",
+      "response_pair_number": 11,
+      "user_record_timestamps": [
+        1797068470.047
+      ],
+      "assistant_record_timestamp": 1797068481.321,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 11,
+        "ts": 1797068473.128361,
+        "server_speech_latency_s": 4.492067,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 19,
+      "session": "0aa5dbc5",
+      "response_pair_number": 12,
+      "user_record_timestamps": [
+        1797068486.444
+      ],
+      "assistant_record_timestamp": 1797068496.822,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 12,
+        "ts": 1797068489.9175017,
+        "server_speech_latency_s": 4.701067,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 20,
+      "session": "0aa5dbc5",
+      "response_pair_number": 13,
+      "user_record_timestamps": [
+        1797068503.938
+      ],
+      "assistant_record_timestamp": 1797068516.962,
+      "assistant_interrupted": false,
+      "grade": "partial",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 13,
+        "ts": 1797068508.461707,
+        "server_speech_latency_s": 5.325149,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 21,
+      "session": "01127c15",
+      "response_pair_number": 5,
+      "user_record_timestamps": [
+        1797067414.261
+      ],
+      "assistant_record_timestamp": 1797067422.243,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "01127c15",
+        "sample": 5,
+        "ts": 1797067416.3707607,
+        "server_speech_latency_s": 5.370823,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 22,
+      "session": "0aa5dbc5",
+      "response_pair_number": 14,
+      "user_record_timestamps": [
+        1797068521.65
+      ],
+      "assistant_record_timestamp": 1797068527.899,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 14,
+        "ts": 1797068523.614788,
+        "server_speech_latency_s": 3.35848,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 23,
+      "session": "0aa5dbc5",
+      "response_pair_number": 15,
+      "user_record_timestamps": [
+        1797068530.771
+      ],
+      "assistant_record_timestamp": 1797068537.319,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 15,
+        "ts": 1797068533.1262116,
+        "server_speech_latency_s": 3.488058,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 24,
+      "session": "0aa5dbc5",
+      "response_pair_number": 16,
+      "user_record_timestamps": [
+        1797068541.018
+      ],
+      "assistant_record_timestamp": 1797068548.16,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 16,
+        "ts": 1797068543.2350044,
+        "server_speech_latency_s": 3.452031,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 25,
+      "session": "0aa5dbc5",
+      "response_pair_number": 17,
+      "user_record_timestamps": [
+        1797068552.585
+      ],
+      "assistant_record_timestamp": 1797068560.387,
+      "assistant_interrupted": false,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 17,
+        "ts": 1797068555.549585,
+        "server_speech_latency_s": 3.724295,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    },
+    {
+      "case_id": 26,
+      "session": "0aa5dbc5",
+      "response_pair_number": 18,
+      "user_record_timestamps": [
+        1797068566.881
+      ],
+      "assistant_record_timestamp": 1797068571.58,
+      "assistant_interrupted": true,
+      "grade": "correct",
+      "server_latency_sample": {
+        "session": "0aa5dbc5",
+        "sample": 18,
+        "ts": 1797068569.033511,
+        "server_speech_latency_s": 3.012821,
+        "method": "pipecat_user_silence_to_bot_speech"
+      }
+    }
+  ],
+  "p90_server_speech_latency_s": 6.652194,
+  "latency_percentile_method": "nearest_rank"
+}

@@ -5,8 +5,11 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+from argparse import Namespace
 
+from voice_agent import cli
 from voice_agent.cli import count_todos
+from voice_agent.config import load_config
 
 from .conftest import ROOT
 
@@ -40,3 +43,23 @@ def test_cli_output_survives_non_utf8_console(tmp_path):
     )
     assert b"UnicodeEncodeError" not in proc.stderr, proc.stderr.decode("utf-8", "replace")
     assert proc.returncode == 0
+
+
+def test_run_child_prints_unicode_when_parent_encoding_is_cp1252(monkeypatch, base_env):
+    """The runner's Unicode banner must survive a redirected Windows console."""
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252")
+    monkeypatch.setattr(cli, "load_config", lambda: load_config(base_env))
+    captured = {}
+
+    def launch_banner(cmd, *, env):
+        proc = subprocess.run(
+            [cmd[0], "-c", "print(chr(0x256d) + chr(0x2500) + chr(0x256e))"],
+            env=env,
+            capture_output=True,
+        )
+        captured["result"] = proc
+        return proc.returncode
+
+    monkeypatch.setattr(cli.subprocess, "call", launch_banner)
+    assert cli.cmd_run(Namespace(host="localhost", port=7860)) == 0
+    assert captured["result"].stdout.decode("utf-8").strip() == "╭─╮"
