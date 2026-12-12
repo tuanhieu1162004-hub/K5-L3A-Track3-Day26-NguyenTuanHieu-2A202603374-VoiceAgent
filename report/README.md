@@ -41,7 +41,7 @@ voice-agent latency report/voice-evaluation.json
 
 ## Kiểm tra và khai báo AI
 
-Ruff và **91 test** đạt trên máy cục bộ; retrieval 26/26 và submission-check đạt. CI chạy lint, test, retrieval, kiểm tra bài nộp và thống kê latency; không gọi API tính phí trong CI. Cần đối chiếu trạng thái [GitHub Actions](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions) của commit được nộp.
+Ruff và **91 test** đạt trên máy cục bộ. Đã xác nhận **GitHub CI xanh trên Ubuntu/Python 3.12** cho bản code 78b66b2: 91 test đạt, retrieval 26/26, submission-check và thống kê latency đều thành công. [Lần chạy CI đã kiểm chứng](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions/runs/48970481574). CI không gọi API tính phí; có thể chạy lại bằng Run workflow trong tab Actions. Đối chiếu trạng thái commit được nộp tại [GitHub Actions](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions).
 
 Dùng OpenAI Codex để đọc đề, viết KB có nguồn, persona, code observer/guard/CLI, test và tài liệu, sửa lỗi Windows, tổng hợp transcript người dùng nói thật. OpenAI STT/LLM/TTS chạy trong agent; hồi quy API riêng được người dùng đồng ý. AI không tạo transcript, video hoặc số liệu latency giả. Người nộp cần hiểu pipeline và giới hạn phép đo.
 

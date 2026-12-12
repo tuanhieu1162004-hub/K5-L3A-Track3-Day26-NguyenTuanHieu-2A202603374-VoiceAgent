@@ -134,8 +134,10 @@ Cài python -m pip install -e ".[dev]"; dùng .env.example và key cục bộ.
 Khởi động Windows đã sửa banner Unicode bằng PYTHONIOENCODING=utf-8, có test cp1252.
 
 Ruff và 91 test đạt; retrieval 26/26, submission-check đạt; hồi quy API riêng 26/26.
-CI Python 3.12 chạy lint, test, retrieval và thống kê offline, không cần key thật.
-Kiểm tra trạng thái commit được nộp tại Actions; không dùng kết quả local để khẳng định CI.
+CI Ubuntu/Python 3.12 đã chạy thành công trên bản code 78b66b2: Ruff, 91 test, retrieval
+26/26, submission-check và thống kê offline, không cần key thật.
+[Run đã kiểm chứng](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions/runs/48970481574).
+Workflow hỗ trợ push, PR và chạy thủ công; đối chiếu thêm trạng thái commit được nộp tại Actions.
 
 .env, log nguyên phiên và audio/video được gitignore; test quét secret, file bị theo dõi
 và dữ liệu report. Transcript lưu text/timestamp/metric, không ghi audio. Chỉ xuất câu hỏi

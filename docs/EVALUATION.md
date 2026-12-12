@@ -145,4 +145,6 @@ voice-agent latency report/voice-evaluation-first-attempt.json
 ```
 Hai lệnh đầu kiểm tra dữ liệu live cục bộ và loại trùng; file report chứa các metric thực
 đã chọn để người chấm tái lập sau clone. Không dùng timestamp kết thúc câu bot làm tiếng đầu.
-Ruff và 91 test đã đạt trên máy; workflow CI chạy các bước offline và quét secret trong test.
+Ruff và 91 test đã đạt trên máy và trên GitHub CI Ubuntu/Python 3.12.
+[CI bản code 78b66b2 đã xanh](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions/runs/48970481574),
+gồm retrieval, submission-check, thống kê latency offline và quét secret trong test.
