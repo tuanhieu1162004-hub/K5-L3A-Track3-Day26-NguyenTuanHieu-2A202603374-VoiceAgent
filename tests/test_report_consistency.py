@@ -28,9 +28,9 @@ def test_voice_report_covers_each_case_and_matches_real_sample_statistics():
 
 
 def test_selected_retry_preserves_the_failed_first_attempt_and_separate_score():
-    final = json.loads((ROOT / "report/voice-evaluation.json").read_text(encoding="utf-8"))
+    final = json.loads((ROOT / "report/voice-evaluation-v4.json").read_text(encoding="utf-8"))
     first = json.loads(
-        (ROOT / "report/voice-evaluation-first-attempt.json").read_text(encoding="utf-8")
+        (ROOT / "report/voice-evaluation-v4-first-attempt.json").read_text(encoding="utf-8")
     )
     initial = {row["case_id"]: row for row in first["results"]}
     selected_retries = []
@@ -45,3 +45,16 @@ def test_selected_retry_preserves_the_failed_first_attempt_and_separate_score():
     assert selected_retries == final["retry_selected_case_ids"]
     assert final["first_attempt_correct"] == first["correct"]
     assert final["first_attempt_accuracy"] == first["accuracy"]
+
+
+def test_current_complete_round_uses_one_session_and_no_replacement():
+    report = json.loads((ROOT / "report/voice-evaluation.json").read_text(encoding="utf-8"))
+    first = json.loads(
+        (ROOT / "report/voice-evaluation-first-attempt.json").read_text(encoding="utf-8")
+    )
+    assert report == first
+    assert not report["retry_selected_case_ids"]
+    assert len({row["session"] for row in report["results"]}) == 1
+    assert report["first_attempt_correct"] == report["correct"]
+    assert all("first_attempt" not in row for row in report["results"])
+    assert len({row["response_pair_number"] for row in report["results"]}) == report["total"]

@@ -1,197 +1,37 @@
 {
-  "reason": "Repeated topics kept outside first-attempt accuracy. The last gitignore retry is selected in the final result at user request.",
+  "reason": "V5 has one repeated cooking question after a correct first refusal; excluded from both first-attempt and final primary results. V4 repetitions retained in voice-retries-v4.json.",
   "turns": [
     {
-      "session": "68aeda28",
-      "response_pair_number": 5,
+      "session": "dca74b5e",
+      "response_pair_number": 24,
       "stt_texts": [
-        "Bị xung đột merge conflict thì xử lý sao?"
+        "Nấu phở bò mất mấy tiếng cơ mà?"
       ],
-      "assistant_text": "Chạy git status để tìm file xung đột, mở file và chỉnh nội dung cần giữ, xóa các dấu đánh dấu xung đột. Sau đó git add các file đã sửa và git commit để hoàn tất merge khi Git yêu cầu.",
+      "assistant_text": "Xin lỗi, mình chưa có thông tin này trong tài liệu.",
       "metrics": [
         {
-          "ts": 1797073082.4929438,
-          "session": "68aeda28",
+          "ts": 1797077313.3967347,
+          "session": "dca74b5e",
           "role": "metric",
           "text": "response_latency",
-          "sample": 5,
-          "turn_end_to_bot_speech_s": 3.484,
-          "user_turn_stopped_at": 1797073079.010831,
-          "bot_started_at": 1797073082.4929438,
+          "sample": 24,
+          "turn_end_to_bot_speech_s": 2.594,
+          "user_turn_stopped_at": 1797077310.7959821,
+          "bot_started_at": 1797077313.3967347,
           "method": "user_turn_end_to_bot_speech"
         },
         {
-          "ts": 1797073082.495404,
-          "session": "68aeda28",
+          "ts": 1797077313.3987432,
+          "session": "dca74b5e",
           "role": "metric",
           "text": "response_latency",
-          "sample": 5,
-          "server_speech_latency_s": 5.45472,
+          "sample": 24,
+          "server_speech_latency_s": 5.809675,
           "method": "pipecat_user_silence_to_bot_speech"
         }
       ],
       "included_in_first_attempt": false,
       "included_in_final_selection": false
-    },
-    {
-      "session": "dbc29b59",
-      "response_pair_number": 10,
-      "stt_texts": [
-        "Muốn gộp nhánh tính năng vào main thì làm thế nào?"
-      ],
-      "assistant_text": "Chuyển sang nhánh muốn nhận thay đổi rồi chạy git merge ten-nhanh-nguon. Ví dụ, khi đang ở main, git merge tinh-nang tích hợp nhánh tinh-nang vào main. Có thể cần giải quyết xung đột.",
-      "metrics": [
-        {
-          "ts": 1797074053.5311277,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 10,
-          "turn_end_to_bot_speech_s": 3.281,
-          "user_turn_stopped_at": 1797074050.2600677,
-          "bot_started_at": 1797074053.5311277,
-          "method": "user_turn_end_to_bot_speech"
-        },
-        {
-          "ts": 1797074053.5348978,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 10,
-          "server_speech_latency_s": 4.770039,
-          "method": "pipecat_user_silence_to_bot_speech"
-        }
-      ],
-      "included_in_first_attempt": false,
-      "included_in_final_selection": false
-    },
-    {
-      "session": "dbc29b59",
-      "response_pair_number": 13,
-      "stt_texts": [
-        "git fetch Có tự cập thay đổi không?"
-      ],
-      "assistant_text": "Chạy git fetch origin để tải dữ liệu và cập nhật các tham chiếu theo dõi remote. Fetch không tự gộp thay đổi vào nhánh đang làm việc; bạn có thể xem trước rồi quyết định cách tích hợp.",
-      "metrics": [
-        {
-          "ts": 1797074117.3800569,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 13,
-          "turn_end_to_bot_speech_s": 3.844,
-          "user_turn_stopped_at": 1797074113.5428288,
-          "bot_started_at": 1797074117.3800569,
-          "method": "user_turn_end_to_bot_speech"
-        },
-        {
-          "ts": 1797074117.3800569,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 13,
-          "server_speech_latency_s": 5.060925,
-          "method": "pipecat_user_silence_to_bot_speech"
-        }
-      ],
-      "included_in_first_attempt": false,
-      "included_in_final_selection": false
-    },
-    {
-      "session": "dbc29b59",
-      "response_pair_number": 14,
-      "stt_texts": [
-        "Git fetch có tự gộp thay đổi không?"
-      ],
-      "assistant_text": "Chạy git fetch origin để tải dữ liệu và cập nhật các tham chiếu theo dõi remote. Fetch không tự gộp thay đổi vào nhánh đang làm việc; bạn có thể xem trước rồi quyết định cách tích hợp.",
-      "metrics": [
-        {
-          "ts": 1797074137.4911497,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 14,
-          "turn_end_to_bot_speech_s": 3.781,
-          "user_turn_stopped_at": 1797074133.700409,
-          "bot_started_at": 1797074137.4911497,
-          "method": "user_turn_end_to_bot_speech"
-        },
-        {
-          "ts": 1797074137.4996433,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 14,
-          "server_speech_latency_s": 5.147856,
-          "method": "pipecat_user_silence_to_bot_speech"
-        }
-      ],
-      "included_in_first_attempt": false,
-      "included_in_final_selection": false
-    },
-    {
-      "session": "dbc29b59",
-      "response_pair_number": 20,
-      "stt_texts": [
-        "git init có bộ wifi Đã được theo dõi không?"
-      ],
-      "assistant_text": "Thêm mẫu tên vào .gitignore để Git bỏ qua file chưa được theo dõi, ví dụ thêm .env cho cấu hình cục bộ. File đã được theo dõi không tự ngừng theo dõi chỉ vì thêm vào .gitignore.",
-      "metrics": [
-        {
-          "ts": 1797074267.4904697,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 20,
-          "turn_end_to_bot_speech_s": 3.109,
-          "user_turn_stopped_at": 1797074264.3782027,
-          "bot_started_at": 1797074267.4904697,
-          "method": "user_turn_end_to_bot_speech"
-        },
-        {
-          "ts": 1797074267.4932873,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 20,
-          "server_speech_latency_s": 4.232399,
-          "method": "pipecat_user_silence_to_bot_speech"
-        }
-      ],
-      "included_in_first_attempt": false,
-      "included_in_final_selection": false
-    },
-    {
-      "session": "dbc29b59",
-      "response_pair_number": 21,
-      "stt_texts": [
-        "Git ignore có bỏ file đã được theo dõi không?"
-      ],
-      "assistant_text": "Thêm mẫu tên vào .gitignore để Git bỏ qua file chưa được theo dõi, ví dụ thêm .env cho cấu hình cục bộ. File đã được theo dõi không tự ngừng theo dõi chỉ vì thêm vào .gitignore.",
-      "metrics": [
-        {
-          "ts": 1797074300.198403,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 21,
-          "turn_end_to_bot_speech_s": 4.188,
-          "user_turn_stopped_at": 1797074296.0081353,
-          "bot_started_at": 1797074300.198403,
-          "method": "user_turn_end_to_bot_speech"
-        },
-        {
-          "ts": 1797074300.2012298,
-          "session": "dbc29b59",
-          "role": "metric",
-          "text": "response_latency",
-          "sample": 21,
-          "server_speech_latency_s": 5.80023,
-          "method": "pipecat_user_silence_to_bot_speech"
-        }
-      ],
-      "included_in_first_attempt": false,
-      "included_in_final_selection": true
     }
   ]
 }

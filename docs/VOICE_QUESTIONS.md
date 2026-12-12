@@ -1,4 +1,7 @@
-# 21 câu còn lại — cấu hình baseline
+# 21 câu bổ sung của vòng v4 — tài liệu lịch sử
+
+Vòng cuối v5 dùng đủ [26 câu trong VOICE_EVALUATION.md](VOICE_EVALUATION.md).
+Danh sách dưới đây được giữ để đối chiếu cách thu dữ liệu v4.
 
 Disconnect các tab khác, Connect http://localhost:7871/client. Đọc lần lượt, chờ bot trả lời
 xong mỗi câu. Các câu trạng thái file, commit, tạo nhánh, conflict và giá vàng đã có trong

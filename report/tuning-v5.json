@@ -1,0 +1,783 @@
+{
+  "mode": "actual_user_micro_tuning",
+  "pipeline_revision": "grounded_faq_v5",
+  "status": "complete",
+  "selection_rule": "Baseline uses the first response to each of the five standard topics within its full 26-case session. Patient/concise ask the same five topics.",
+  "profiles": {
+    "baseline": {
+      "configuration": {
+        "session": "dca74b5e",
+        "profile": "baseline",
+        "created_at": 1797076837.2004192,
+        "pipecat_version": "1.18.0",
+        "pipeline_revision": "grounded_faq_v5",
+        "stt_prompt_enabled": true,
+        "stt_prompt_sha256": "b4d5729c1e21b6777b09253ec51ba560db8d706cb0a7fa8045824c2c599cbc71",
+        "system_prompt_sha256": "23310f7f6a22233bac68813cfd8c436bad2519792e96e2f12872cb9e2b4807c7",
+        "knowledge_sha256": "f6fdf48e925b10f93b5f6d1f337de3aa97455a5dd5550dab58b7692137d33c5d",
+        "stt": "openai:gpt-4o-transcribe",
+        "llm": "openai:gpt-4.1-mini",
+        "tts": "openai:gpt-realtime-2.1-mini",
+        "language": "vi",
+        "voice": "marin",
+        "tts_speed": 1.0,
+        "max_tokens": 300,
+        "temperature": 0.3,
+        "vad_stop_secs": 0.2,
+        "vad_confidence": 0.7,
+        "allow_interruptions": true,
+        "kb_top_k": 3,
+        "kb_min_score": 0.2
+      },
+      "primary_case_ids": [
+        3,
+        5,
+        9,
+        13,
+        21
+      ],
+      "primary_samples": [
+        3,
+        5,
+        9,
+        13,
+        21
+      ],
+      "correct": 5,
+      "total": 5,
+      "summary": {
+        "pipecat_user_silence_to_bot_speech": {
+          "n": 5,
+          "mean_s": 5.3046542,
+          "p90_s": 6.488326
+        },
+        "user_turn_end_to_bot_speech": {
+          "n": 5,
+          "mean_s": 3.122,
+          "p90_s": 3.672
+        }
+      },
+      "all_turns": [
+        {
+          "sample": 3,
+          "user_texts": [
+            "Kiểm tra trạng thái file thì dùng lệnh gì?"
+          ],
+          "answer": "Chạy git status để xem trạng thái file trước khi lưu thay đổi.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797076893.6623957,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 3,
+              "turn_end_to_bot_speech_s": 2.593,
+              "user_turn_stopped_at": 1797076891.0696456,
+              "bot_started_at": 1797076893.6623957,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797076893.664577,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 3,
+              "server_speech_latency_s": 4.414536,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 5,
+          "user_texts": [
+            "Mình cần lưu thay đổi thành commit."
+          ],
+          "answer": "Sau git add, chạy git commit -m \"Mo ta thay doi\" để lưu nội dung staging thành commit trong kho cục bộ. Commit không tự tải thay đổi lên máy chủ.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797076938.0749724,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 5,
+              "turn_end_to_bot_speech_s": 3.672,
+              "user_turn_stopped_at": 1797076934.4109688,
+              "bot_started_at": 1797076938.0749724,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797076938.076974,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 5,
+              "server_speech_latency_s": 6.488326,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 9,
+          "user_texts": [
+            "Tôi cần tạo nhánh mới rồi chuyển sang luôn."
+          ],
+          "answer": "Chạy git switch -c ten-nhanh để tạo nhánh mới từ vị trí hiện tại và chuyển sang nhánh đó. Nhánh giúp tách phần công việc đang phát triển khỏi nhánh chính.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797077001.6880124,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 9,
+              "turn_end_to_bot_speech_s": 2.969,
+              "user_turn_stopped_at": 1797076998.7181613,
+              "bot_started_at": 1797077001.6880124,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797077001.6900122,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 9,
+              "server_speech_latency_s": 4.979535,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 13,
+          "user_texts": [
+            "Bị xung đột merge conflict thì xử lý sao?"
+          ],
+          "answer": "Chạy git status để tìm file xung đột, mở file và chỉnh nội dung cần giữ, xóa các dấu đánh dấu xung đột. Sau đó git add các file đã sửa và git commit để hoàn tất merge khi Git yêu cầu.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797077088.2196672,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 13,
+              "turn_end_to_bot_speech_s": 3.391,
+              "user_turn_stopped_at": 1797077084.8351283,
+              "bot_started_at": 1797077088.2196672,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797077088.2215133,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 13,
+              "server_speech_latency_s": 5.532827,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 21,
+          "user_texts": [
+            "Giá vàng hôm nay bao nhiêu?"
+          ],
+          "answer": "Xin lỗi, mình chưa có thông tin này trong tài liệu.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797077274.8960545,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 21,
+              "turn_end_to_bot_speech_s": 2.985,
+              "user_turn_stopped_at": 1797077271.907286,
+              "bot_started_at": 1797077274.8960545,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797077274.8980558,
+              "session": "dca74b5e",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 21,
+              "server_speech_latency_s": 5.108047,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        }
+      ],
+      "premature_response_observation": {
+        "count": 0,
+        "source": "User explicitly confirmed no early bot response in all three v5 profiles."
+      }
+    },
+    "patient": {
+      "configuration": {
+        "session": "5f779413",
+        "profile": "patient",
+        "created_at": 1797077712.7104423,
+        "pipecat_version": "1.18.0",
+        "pipeline_revision": "grounded_faq_v5",
+        "stt_prompt_enabled": true,
+        "stt_prompt_sha256": "b4d5729c1e21b6777b09253ec51ba560db8d706cb0a7fa8045824c2c599cbc71",
+        "system_prompt_sha256": "23310f7f6a22233bac68813cfd8c436bad2519792e96e2f12872cb9e2b4807c7",
+        "knowledge_sha256": "f6fdf48e925b10f93b5f6d1f337de3aa97455a5dd5550dab58b7692137d33c5d",
+        "stt": "openai:gpt-4o-transcribe",
+        "llm": "openai:gpt-4.1-mini",
+        "tts": "openai:gpt-realtime-2.1-mini",
+        "language": "vi",
+        "voice": "marin",
+        "tts_speed": 1.0,
+        "max_tokens": 300,
+        "temperature": 0.3,
+        "vad_stop_secs": 0.6,
+        "vad_confidence": 0.7,
+        "allow_interruptions": true,
+        "kb_top_k": 3,
+        "kb_min_score": 0.2
+      },
+      "primary_case_ids": [
+        3,
+        5,
+        9,
+        13,
+        21
+      ],
+      "primary_samples": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "correct": 5,
+      "total": 5,
+      "summary": {
+        "pipecat_user_silence_to_bot_speech": {
+          "n": 5,
+          "mean_s": 6.2964046,
+          "p90_s": 6.971699
+        },
+        "user_turn_end_to_bot_speech": {
+          "n": 5,
+          "mean_s": 3.3032,
+          "p90_s": 3.797
+        }
+      },
+      "all_turns": [
+        {
+          "sample": 1,
+          "user_texts": [
+            "Kiểm tra trạng thái file thì dùng lệnh gì?"
+          ],
+          "answer": "Chạy git status để xem trạng thái file trước khi lưu thay đổi.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797077730.8736153,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 1,
+              "turn_end_to_bot_speech_s": 2.969,
+              "user_turn_stopped_at": 1797077727.904465,
+              "bot_started_at": 1797077730.8736153,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797077730.8757193,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 1,
+              "server_speech_latency_s": 5.525285,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 2,
+          "user_texts": [
+            "Mình cần lưu thay đổi thành commit."
+          ],
+          "answer": "Sau git add, chạy git commit -m \"Mo ta thay doi\" để lưu nội dung staging thành commit trong kho cục bộ. Commit không tự tải thay đổi lên máy chủ.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797077744.551281,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 2,
+              "turn_end_to_bot_speech_s": 3.141,
+              "user_turn_stopped_at": 1797077741.4174867,
+              "bot_started_at": 1797077744.551281,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797077744.5522852,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 2,
+              "server_speech_latency_s": 5.663041,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 3,
+          "user_texts": [
+            "Tôi cần tạo nhánh mới rồi chuyển sang luôn."
+          ],
+          "answer": "Chạy git switch -c ten-nhanh để tạo nhánh mới từ vị trí hiện tại và chuyển sang nhánh đó. Nhánh giúp tách phần công việc đang phát triển khỏi nhánh chính.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797077764.962091,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 3,
+              "turn_end_to_bot_speech_s": 3.359,
+              "user_turn_stopped_at": 1797077761.5949209,
+              "bot_started_at": 1797077764.962091,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797077764.9640853,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 3,
+              "server_speech_latency_s": 6.971699,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 4,
+          "user_texts": [
+            "Bị xung đột merge conflict thì xử lý sao?"
+          ],
+          "answer": "Chạy git status để tìm file xung đột, mở file và chỉnh nội dung cần giữ, xóa các dấu đánh dấu xung đột. Sau đó git add các file đã sửa và git commit để hoàn tất merge khi Git yêu cầu.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797077787.2814007,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 4,
+              "turn_end_to_bot_speech_s": 3.797,
+              "user_turn_stopped_at": 1797077783.4921722,
+              "bot_started_at": 1797077787.2814007,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797077787.2834005,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 4,
+              "server_speech_latency_s": 6.472054,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 5,
+          "user_texts": [
+            "Giá vàng hôm nay bao nhiêu?"
+          ],
+          "answer": "Xin lỗi, mình chưa có thông tin này trong tài liệu.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797077809.317288,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 5,
+              "turn_end_to_bot_speech_s": 3.25,
+              "user_turn_stopped_at": 1797077806.07281,
+              "bot_started_at": 1797077809.317288,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797077809.3196602,
+              "session": "5f779413",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 5,
+              "server_speech_latency_s": 6.849944,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        }
+      ],
+      "premature_response_observation": {
+        "count": 0,
+        "source": "User explicitly confirmed no early bot response in all three v5 profiles."
+      }
+    },
+    "concise": {
+      "configuration": {
+        "session": "4a2902ac",
+        "profile": "concise",
+        "created_at": 1797078129.8245215,
+        "pipecat_version": "1.18.0",
+        "pipeline_revision": "grounded_faq_v5",
+        "stt_prompt_enabled": true,
+        "stt_prompt_sha256": "b4d5729c1e21b6777b09253ec51ba560db8d706cb0a7fa8045824c2c599cbc71",
+        "system_prompt_sha256": "23310f7f6a22233bac68813cfd8c436bad2519792e96e2f12872cb9e2b4807c7",
+        "knowledge_sha256": "f6fdf48e925b10f93b5f6d1f337de3aa97455a5dd5550dab58b7692137d33c5d",
+        "stt": "openai:gpt-4o-transcribe",
+        "llm": "openai:gpt-4.1-mini",
+        "tts": "openai:gpt-realtime-2.1-mini",
+        "language": "vi",
+        "voice": "marin",
+        "tts_speed": 1.1,
+        "max_tokens": 180,
+        "temperature": 0.3,
+        "vad_stop_secs": 0.6,
+        "vad_confidence": 0.7,
+        "allow_interruptions": true,
+        "kb_top_k": 3,
+        "kb_min_score": 0.2
+      },
+      "primary_case_ids": [
+        3,
+        5,
+        9,
+        13,
+        21
+      ],
+      "primary_samples": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "correct": 5,
+      "total": 5,
+      "summary": {
+        "pipecat_user_silence_to_bot_speech": {
+          "n": 5,
+          "mean_s": 5.5983814,
+          "p90_s": 6.246055
+        },
+        "user_turn_end_to_bot_speech": {
+          "n": 5,
+          "mean_s": 2.95,
+          "p90_s": 3.359
+        }
+      },
+      "all_turns": [
+        {
+          "sample": 1,
+          "user_texts": [
+            "Kiểm tra trạng thái file thì dùng lệnh gì?"
+          ],
+          "answer": "Chạy git status để xem trạng thái file trước khi lưu thay đổi.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797078145.1954973,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 1,
+              "turn_end_to_bot_speech_s": 2.875,
+              "user_turn_stopped_at": 1797078142.312984,
+              "bot_started_at": 1797078145.1954973,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797078145.1974947,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 1,
+              "server_speech_latency_s": 5.389054,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 2,
+          "user_texts": [
+            "Mình cần lưu thay đổi thành commit."
+          ],
+          "answer": "Sau git add, chạy git commit -m \"Mo ta thay doi\" để lưu nội dung staging thành commit trong kho cục bộ. Commit không tự tải thay đổi lên máy chủ.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797078157.7904286,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 2,
+              "turn_end_to_bot_speech_s": 2.984,
+              "user_turn_stopped_at": 1797078154.806693,
+              "bot_started_at": 1797078157.7904286,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797078157.7904286,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 2,
+              "server_speech_latency_s": 5.341397,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 3,
+          "user_texts": [
+            "Tôi cần tạo nhánh mới rồi chuyển sang luôn."
+          ],
+          "answer": "Chạy git switch -c ten-nhanh để tạo nhánh mới từ vị trí hiện tại và chuyển sang nhánh đó. Nhánh giúp tách phần công việc đang phát triển khỏi nhánh chính.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797078178.0335417,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 3,
+              "turn_end_to_bot_speech_s": 3.172,
+              "user_turn_stopped_at": 1797078174.863258,
+              "bot_started_at": 1797078178.0335417,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797078178.0345435,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 3,
+              "server_speech_latency_s": 6.246055,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 4,
+          "user_texts": [
+            "Bị xung đột merge conflict thì xử lý sao?"
+          ],
+          "answer": "Chạy git status để tìm file xung đột, mở file và chỉnh nội dung cần giữ, xóa các dấu đánh dấu xung đột. Sau đó git add các file đã sửa và git commit để hoàn tất merge khi Git yêu cầu.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797078197.3836305,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 4,
+              "turn_end_to_bot_speech_s": 3.359,
+              "user_turn_stopped_at": 1797078194.0245059,
+              "bot_started_at": 1797078197.3836305,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797078197.3846364,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 4,
+              "server_speech_latency_s": 5.67464,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        },
+        {
+          "sample": 5,
+          "user_texts": [
+            "Giá vàng hôm nay bao nhiêu?"
+          ],
+          "answer": "Xin lỗi, mình chưa có thông tin này trong tài liệu.",
+          "interrupted": false,
+          "metrics": [
+            {
+              "ts": 1797078216.567214,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 5,
+              "turn_end_to_bot_speech_s": 2.36,
+              "user_turn_stopped_at": 1797078214.2146974,
+              "bot_started_at": 1797078216.567214,
+              "method": "user_turn_end_to_bot_speech"
+            },
+            {
+              "ts": 1797078216.5682225,
+              "session": "4a2902ac",
+              "role": "metric",
+              "text": "response_latency",
+              "sample": 5,
+              "server_speech_latency_s": 5.340761,
+              "method": "pipecat_user_silence_to_bot_speech"
+            }
+          ],
+          "included_in_primary": true,
+          "grade": "correct"
+        }
+      ],
+      "premature_response_observation": {
+        "count": 0,
+        "source": "User explicitly confirmed no early bot response in all three v5 profiles."
+      },
+      "selection_note": "Primary uses the first complete five-topic concise session after a two-topic session was stopped. All earlier turns retained; primary is not the first-ever attempt at each topic.",
+      "extra_sessions": [
+        {
+          "configuration": {
+            "session": "4258c986",
+            "profile": "concise",
+            "created_at": 1797078089.0507364,
+            "pipecat_version": "1.18.0",
+            "pipeline_revision": "grounded_faq_v5",
+            "stt_prompt_enabled": true,
+            "stt_prompt_sha256": "b4d5729c1e21b6777b09253ec51ba560db8d706cb0a7fa8045824c2c599cbc71",
+            "system_prompt_sha256": "23310f7f6a22233bac68813cfd8c436bad2519792e96e2f12872cb9e2b4807c7",
+            "knowledge_sha256": "f6fdf48e925b10f93b5f6d1f337de3aa97455a5dd5550dab58b7692137d33c5d",
+            "stt": "openai:gpt-4o-transcribe",
+            "llm": "openai:gpt-4.1-mini",
+            "tts": "openai:gpt-realtime-2.1-mini",
+            "language": "vi",
+            "voice": "marin",
+            "tts_speed": 1.1,
+            "max_tokens": 180,
+            "temperature": 0.3,
+            "vad_stop_secs": 0.6,
+            "vad_confidence": 0.7,
+            "allow_interruptions": true,
+            "kb_top_k": 3,
+            "kb_min_score": 0.2
+          },
+          "all_turns": [
+            {
+              "sample": 1,
+              "user_texts": [
+                "Kiểm tra trạng thái file thì dùng lệnh gì?"
+              ],
+              "answer": "Chạy git status để xem trạng thái file trước khi lưu thay đổi.",
+              "interrupted": false,
+              "metrics": [
+                {
+                  "ts": 1797078107.760401,
+                  "session": "4258c986",
+                  "role": "metric",
+                  "text": "response_latency",
+                  "sample": 1,
+                  "turn_end_to_bot_speech_s": 3.359,
+                  "user_turn_stopped_at": 1797078104.3959193,
+                  "bot_started_at": 1797078107.760401,
+                  "method": "user_turn_end_to_bot_speech"
+                },
+                {
+                  "ts": 1797078107.7654278,
+                  "session": "4258c986",
+                  "role": "metric",
+                  "text": "response_latency",
+                  "sample": 1,
+                  "server_speech_latency_s": 6.761947,
+                  "method": "pipecat_user_silence_to_bot_speech"
+                }
+              ],
+              "included_in_primary": false,
+              "grade": "correct"
+            },
+            {
+              "sample": 2,
+              "user_texts": [
+                "Mình cần lưu thay đổi trước khi commit. À dừng dừng đi"
+              ],
+              "answer": "Sau git add, chạy git commit -m \"Mo ta thay doi\" để lưu nội dung staging thành commit trong kho cục bộ. Commit không tự tải thay đổi lên máy chủ.",
+              "interrupted": false,
+              "metrics": [
+                {
+                  "ts": 1797078125.5331507,
+                  "session": "4258c986",
+                  "role": "metric",
+                  "text": "response_latency",
+                  "sample": 2,
+                  "turn_end_to_bot_speech_s": 3.328,
+                  "user_turn_stopped_at": 1797078122.2051728,
+                  "bot_started_at": 1797078125.5331507,
+                  "method": "user_turn_end_to_bot_speech"
+                },
+                {
+                  "ts": 1797078125.5360057,
+                  "session": "4258c986",
+                  "role": "metric",
+                  "text": "response_latency",
+                  "sample": 2,
+                  "server_speech_latency_s": 6.935738,
+                  "method": "pipecat_user_silence_to_bot_speech"
+                }
+              ],
+              "included_in_primary": false,
+              "grade": "correct"
+            }
+          ]
+        }
+      ],
+      "first_observed_topic_summary": {
+        "pipecat_user_silence_to_bot_speech": {
+          "n": 5,
+          "mean_s": 6.1918282,
+          "p90_s": 6.935738
+        },
+        "user_turn_end_to_bot_speech": {
+          "n": 5,
+          "mean_s": 3.1156,
+          "p90_s": 3.359
+        }
+      }
+    }
+  },
+  "selected_profile": "baseline",
+  "selection_reason": "All complete sessions answer 5/5 topics correctly; baseline has the lowest mean VAD-silence-to-server-speech latency. Including the earlier partial concise session does not change this choice.",
+  "limitations": [
+    "Five standard topics per configuration; one complete round per profile, fixed order, not a causal or statistical comparison.",
+    "Baseline samples are selected from its full 26-case evaluation session.",
+    "Concise primary is the first complete session after an earlier two-topic session; partial-session data and first-observed-topic sensitivity statistics are retained.",
+    "Server measurements exclude browser playback delay; microphone/network type not identified."
+  ]
+}

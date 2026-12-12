@@ -58,6 +58,41 @@ def test_no_tool_result_cannot_leak_model_knowledge_or_old_turn(base_env):
     assert state.reply("Giá vàng là một trăm triệu.") == state.not_found
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "git init Có bộ ba file đã được theo dõi không?",
+        "Git init có bỏ qua tệp đã theo dõi không?",
+        "Can git init ignore already tracked files?",
+    ],
+)
+def test_init_hit_cannot_answer_a_tracking_question(base_env, question):
+    state = GroundingState(load_config(base_env))
+    state.begin("first", question)
+    state.accept(found("Trong thư mục dự án, chạy git init để tạo kho mã Git."))
+    answer = state.reply("Chạy git init để tạo kho.")
+    assert answer == (
+        "Bạn đang hỏi về khởi tạo kho bằng git init hay bỏ qua file bằng gitignore?"
+    )
+    assert not state.answers
+    assert state.question == question  # Raw STT is not rewritten to improve its score.
+
+
+def test_normal_init_and_real_gitignore_hit_are_not_blocked(base_env):
+    state = GroundingState(load_config(base_env))
+    state.begin("first", "Dự án mới thì khởi tạo kho thế nào?")
+    state.accept(found("Chạy git init để tạo kho mã Git."))
+    assert state.reply("generated") == "Chạy git init để tạo kho mã Git."
+    state.begin("second", "git init có bỏ qua file đã được theo dõi không?")
+    state.accept(found("Chạy git init để tạo kho mã Git."))
+    ignore = "File đã theo dõi không tự ngừng theo dõi khi thêm vào .gitignore."
+    state.accept(found(ignore))
+    assert state.reply("generated") == ignore
+    state.begin("third", "giá vàng hôm nay")
+    assert not state.init_tracking_mismatch
+    assert state.reply("generated") == state.not_found
+
+
 def test_partial_tool_coverage_preserves_refusal_and_source(base_env):
     state = GroundingState(load_config(base_env))
     state.begin("first", "hai chủ đề")

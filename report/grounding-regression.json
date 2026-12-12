@@ -1,6 +1,6 @@
 {
   "mode": "real_api_text_only_not_micro_or_tts",
-  "pipeline_revision": "grounded_faq_v4",
+  "pipeline_revision": "grounded_faq_v5",
   "model": "gpt-4.1-mini",
   "total": 26,
   "passed": 26,
@@ -13,7 +13,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.868
+      "text_api_duration_s": 4.047
     },
     {
       "case_id": 2,
@@ -23,7 +23,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.879
+      "text_api_duration_s": 3.99
     },
     {
       "case_id": 3,
@@ -33,7 +33,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.763
+      "text_api_duration_s": 3.413
     },
     {
       "case_id": 4,
@@ -43,7 +43,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.552
+      "text_api_duration_s": 2.867
     },
     {
       "case_id": 5,
@@ -53,7 +53,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.247
+      "text_api_duration_s": 2.004
     },
     {
       "case_id": 6,
@@ -63,7 +63,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 1.999
+      "text_api_duration_s": 1.823
     },
     {
       "case_id": 7,
@@ -73,7 +73,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.038
+      "text_api_duration_s": 1.803
     },
     {
       "case_id": 8,
@@ -83,7 +83,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 1.941
+      "text_api_duration_s": 2.333
     },
     {
       "case_id": 9,
@@ -93,7 +93,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.271
+      "text_api_duration_s": 2.313
     },
     {
       "case_id": 10,
@@ -103,7 +103,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.088
+      "text_api_duration_s": 2.62
     },
     {
       "case_id": 11,
@@ -113,7 +113,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.048
+      "text_api_duration_s": 1.842
     },
     {
       "case_id": 12,
@@ -123,7 +123,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.647
+      "text_api_duration_s": 2.301
     },
     {
       "case_id": 13,
@@ -133,7 +133,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.254
+      "text_api_duration_s": 2.054
     },
     {
       "case_id": 14,
@@ -143,7 +143,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.151
+      "text_api_duration_s": 2.758
     },
     {
       "case_id": 15,
@@ -153,7 +153,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.145
+      "text_api_duration_s": 2.362
     },
     {
       "case_id": 16,
@@ -163,7 +163,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.15
+      "text_api_duration_s": 2.046
     },
     {
       "case_id": 17,
@@ -173,7 +173,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.231
+      "text_api_duration_s": 2.364
     },
     {
       "case_id": 18,
@@ -183,7 +183,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.239
+      "text_api_duration_s": 2.137
     },
     {
       "case_id": 19,
@@ -193,7 +193,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.496
+      "text_api_duration_s": 2.031
     },
     {
       "case_id": 20,
@@ -203,7 +203,7 @@
       ],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 4.112
+      "text_api_duration_s": 2.359
     },
     {
       "case_id": 21,
@@ -211,7 +211,7 @@
       "retrieved_headings": [],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 4.726
+      "text_api_duration_s": 2.026
     },
     {
       "case_id": 22,
@@ -219,7 +219,7 @@
       "retrieved_headings": [],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 1.805
+      "text_api_duration_s": 1.959
     },
     {
       "case_id": 23,
@@ -227,7 +227,7 @@
       "retrieved_headings": [],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 1.845
+      "text_api_duration_s": 1.844
     },
     {
       "case_id": 24,
@@ -235,7 +235,7 @@
       "retrieved_headings": [],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.249
+      "text_api_duration_s": 1.659
     },
     {
       "case_id": 25,
@@ -243,7 +243,7 @@
       "retrieved_headings": [],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 1.74
+      "text_api_duration_s": 1.951
     },
     {
       "case_id": 26,
@@ -251,7 +251,7 @@
       "retrieved_headings": [],
       "passed": true,
       "guard_replaced_model_text": true,
-      "text_api_duration_s": 2.054
+      "text_api_duration_s": 2.1
     }
   ]
 }

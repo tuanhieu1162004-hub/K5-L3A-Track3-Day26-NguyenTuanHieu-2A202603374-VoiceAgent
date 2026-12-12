@@ -16,19 +16,21 @@ thành `.env` nếu chưa có rồi điền key cục bộ. Windows có thể ch
 Xem [kiến trúc](ARCHITECTURE.md), [đánh giá](docs/EVALUATION.md),
 [quy trình kiểm thử giọng nói](docs/VOICE_RUNBOOK.md) và [báo cáo](report/README.md).
 Đã đo lại **3 cấu hình bằng micro**, mỗi cấu hình đạt **5/5**, chọn baseline và hoàn tất
-**26 câu** trên bản v4. Kết quả cuối **26/26**, gồm lượt gitignore nói lại đúng theo yêu cầu
-người thử; kết quả lần đầu **25/26 (96.2%)** được giữ riêng. Độ trễ TB phía server của bộ
-cuối **5.041s**, p90 **6.433s**, chưa gồm mạng/bộ đệm phát tiếng phía client.
-Video demo thật đã có link trong báo cáo. Không dùng lượt nói lại để ghi điểm lần đầu.
+**26 câu** trên bản v5 trong cùng một phiên: **26/26 phản hồi đầu đúng KB/từ chối phù hợp**,
+gồm gitignore trả lời đúng ngay lần đầu trong vòng mới. Độ trễ TB phía server **5.354s**,
+p90 **6.191s**, chưa gồm mạng/bộ đệm phát tiếng phía client. Một lượt lặp câu phở được giữ
+riêng, không thay lượt đầu. Video demo thật đã có link trong báo cáo.
 
 Đã bổ sung [bài nâng cao C — đo và thống kê latency tự động](docs/advanced/latency.md):
 observer, metric trong transcript, CLI mean/p90, test và số liệu trước/sau. Method từ
-UserStoppedSpeakingFrame tới BotStartedSpeakingFrame trên bộ cuối có mean **3.313s**,
-p90 **3.922s**. Chạy offline: `voice-agent latency report/latency-evaluation.jsonl`.
+UserStoppedSpeakingFrame tới BotStartedSpeakingFrame trên bộ cuối có mean **3.157s**,
+p90 **3.500s**. Chạy offline: `voice-agent latency report/latency-evaluation.jsonl`.
 
 Bản sửa thêm `STT_PROMPT` cho thuật ngữ Git và guard chỉ phát nội dung KB đã truy xuất.
-Hồi quy API văn bản v4 đạt **26/26**, tách khỏi micro. Kết quả trước sửa v1 **22/26**
-được giữ để đối chiếu; không tuyên bố cải thiện tốc độ khi mean sau sửa tăng.
+V5 hỏi rõ khi kết quả git init không phù hợp câu hỏi về file được theo dõi, không tự đổi
+transcript. Hồi quy API văn bản v5 đạt **26/26**, tách khỏi micro. V1 **22/26** và V4 lần đầu
+**25/26** được giữ để đối chiếu. Bộ eval đã được luyện, không phải câu mới chưa từng gặp;
+không suy rộng thành độ đúng tuyệt đối mọi tình huống hay cải thiện tốc độ.
 
 ---
 

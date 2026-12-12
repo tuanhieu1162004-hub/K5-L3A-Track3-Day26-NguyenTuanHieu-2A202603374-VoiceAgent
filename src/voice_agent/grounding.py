@@ -10,7 +10,7 @@ from .config import AgentConfig
 from .knowledge import normalize
 from .prompts import NOT_FOUND_REPLY
 
-PIPELINE_REVISION = "grounded_faq_v4"
+PIPELINE_REVISION = "grounded_faq_v5"
 
 
 def speech_answer(answer: str) -> str:
@@ -31,6 +31,8 @@ class GroundingState:
     smalltalk: str = ""
     missing: bool = False
     tool_attempted: bool = False
+    question: str = ""
+    init_tracking_mismatch: bool = False
 
     @property
     def not_found(self) -> str:
@@ -43,6 +45,8 @@ class GroundingState:
         self.answers.clear()
         self.missing = False
         self.tool_attempted = False
+        self.question = question
+        self.init_tracking_mismatch = False
         self.smalltalk = ""
         query = normalize(question)
         if query in {"", "xin chao", "chao", "hello", "hi"}:
@@ -65,6 +69,15 @@ class GroundingState:
             return
         # Keep the best result of each tool call, exactly as stored in the KB.
         answer = speech_answer(result["results"][0]["answer"])
+        # A recognisable command alone is not enough: init's FAQ cannot answer
+        # a question about already-tracked files. Ask rather than silently
+        # changing the transcript or guessing that the speaker meant gitignore.
+        question = normalize(self.question)
+        if re.search(r"\bgit init\b", normalize(answer)) and re.search(
+            r"\b(?:theo doi|tracked|tracking)\b", question
+        ):
+            self.init_tracking_mismatch = True
+            return
         if answer and answer not in self.answers:
             self.answers.append(answer)
 
@@ -74,6 +87,13 @@ class GroundingState:
             return " ".join(pieces)
         if self.smalltalk:
             return self.smalltalk
+        if self.init_tracking_mismatch:
+            return (
+                "Bạn đang hỏi về khởi tạo kho bằng git init hay bỏ qua file bằng gitignore?"
+                if self.cfg.language == "vi"
+                else "Do you mean initializing a repository with git init or ignoring files "
+                "with gitignore?"
+            )
         query = normalize(generated)
         if query.startswith(
             (

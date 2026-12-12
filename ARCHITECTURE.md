@@ -2,15 +2,14 @@
 
 Nguyễn Tuấn Hiếu — 2A202603374 — L3A — cá nhân.
 
-Bản cuối grounded_faq_v4 đã đo lại ba cấu hình và đủ 26 câu micro. Kết quả lần đầu
-25/26; kết quả cuối chọn lượt gitignore nói lại đúng là 26/26. Retrieval và hồi quy API
-văn bản đều 26/26, tách riêng khỏi micro. Chi tiết: [đánh giá](docs/EVALUATION.md).
+Bản cuối **grounded_faq_v5** đã hỏi đủ 26 câu micro trong cùng một phiên, đạt 26/26
+phản hồi đầu đúng KB/từ chối phù hợp. Đã đo lại ba cấu hình cùng revision và hash
+prompt/KB. [Đánh giá chi tiết](docs/EVALUATION.md), [báo cáo](report/README.md).
 
 ## 1. System overview
 
-Người dùng mục tiêu: người mới học Git. Phạm vi: 20 thao tác Git cơ bản trong
-knowledge/faq.md, diễn giải từ tài liệu Git chính thức và có URL nguồn từng mục.
-Không gồm giá vàng, thời tiết, học phí, GitHub Actions billing hoặc rebase nâng cao.
+Người dùng mục tiêu: người mới học Git. KB có 20 mục diễn giải từ nguồn Git chính thức,
+URL nguồn từng mục. Không gồm giá vàng, thời tiết, học phí, billing GitHub hoặc rebase nâng cao.
 
 ```mermaid
 flowchart LR
@@ -19,7 +18,7 @@ flowchart LR
     UA --> Tracker["Theo dõi lượt"] --> LLM
     LLM <--> Tool["search_knowledge"]
     Tool <--> KB["FAQ Git"]
-    LLM --> Guard["Giữ câu trả lời theo KB"] --> TTS --> Out["WebRTC / loa"]
+    LLM --> Guard["Kiểm tra nội dung theo KB"] --> TTS --> Out["WebRTC / loa"]
     Out --> AA["Assistant aggregator"]
     UA --> Transcript["Transcript JSONL"]
     AA --> Transcript
@@ -28,134 +27,140 @@ flowchart LR
     Observer --> Transcript
 ```
 
-Transport mặc định localhost:7860/client; vòng đo cuối chạy lần lượt tại cổng 7871.
-STT đổi tiếng nói thành text; user aggregator/VAD chốt lượt; LLM chọn query tra cứu;
-guard giữ câu FAQ; TTS phát tiếng. Assistant aggregator giữ lịch sử và đưa kết quả
+Transport mặc định localhost:7860/client; các vòng kiểm thử cuối dùng cổng 7871.
+STT đổi tiếng nói thành chữ; aggregator/VAD chốt lượt; LLM chọn query; tool tìm nguồn;
+guard giữ câu FAQ; TTS đọc nội dung. Assistant aggregator lưu lịch sử và đưa kết quả
 tool upstream về LLM. Lời chào cố định đi thẳng tới TTS. Mã: src/voice_agent/bot.py.
 
-## 2. Thành phần và cấu hình chốt
+## 2. Cấu hình chốt baseline
 
 | Thành phần | Provider/model | Tham số |
 | --- | --- | --- |
-| STT | OpenAI/gpt-4o-transcribe | language=vi; STT_PROMPT thuật ngữ Git |
+| STT | OpenAI/gpt-4o-transcribe | vi; STT_PROMPT thuật ngữ Git, phân biệt gitignore/init |
 | LLM | OpenAI/gpt-4.1-mini | temperature=0.3; max_tokens=300 |
 | TTS | OpenAI/gpt-realtime-2.1-mini | voice=marin; speed=1.0 |
 | VAD | Silero | stop_secs=0.2; confidence=0.7; interruptions=true |
 | Retrieval | Từ khóa unigram/bigram, chuẩn hóa dấu, IDF | top_k=3; min_score=0.2 |
 
-Tên Git Buddy, persona và greeting tùy chỉnh trong .env.example; .env chứa key cục bộ.
-STT_PROMPT cung cấp glossary, phân biệt fetch/push và gửi/gỡ, yêu cầu chỉ chép tiếng nghe được.
-Đây là gợi ý nhận dạng, không bảo đảm loại bỏ lỗi STT; gitignore vẫn từng thành git init.
+Tên Git Buddy, persona và greeting được tùy chỉnh trong .env.example. .env chỉ lưu
+cục bộ. STT glossary bổ sung .gitignore/Git ignore, tracked file và các lệnh Git,
+yêu cầu chép đúng tiếng nghe được, không đoán đổi lệnh hoặc thêm tiếng khi im lặng.
+Đây là gợi ý nhận dạng, không bảo đảm mọi audio đều được nghe đúng.
 
-profiles/ chứa ba cấu hình; scripts/run-profile.ps1 đặt biến môi trường và khôi phục khi
-kết thúc. Snapshot session có phiên bản Pipecat, pipeline_revision, hash STT/system
-prompt và KB cùng allowlist tham số. Không ghi key hoặc biến môi trường tùy ý.
+profiles/ có baseline/patient/concise; scripts/run-profile.ps1 đặt biến môi trường rồi
+khôi phục khi kết thúc. Snapshot ghi revision, phiên bản Pipecat, hash STT/system prompt,
+KB và allowlist tham số; không ghi key, endpoint riêng hoặc toàn bộ environment.
 
 ## 3. Grounding và failure policy
 
-Tool search_knowledge trả found và danh sách hit. Heading được ưu tiên; kết quả dưới
-ngưỡng không dùng. Lần suy luận đầu của câu hỏi kiến thức buộc gọi tool. Sau callback
-nhận kết quả, handler đặt tool_choice=none trên context dùng chung trước khi trả
-kết quả; context upstream của Pipecat không đi qua tracker phía trước LLM.
+Tool search_knowledge trả found và top hit vượt ngưỡng; ưu tiên heading.
+Lần suy luận đầu cho câu hỏi kiến thức phải gọi tool. Handler đặt tool_choice=none
+trên context dùng chung trước callback để kết thúc vòng tra cứu. Lượt upstream từ
+assistant aggregator không đi qua tracker nằm trước LLM.
 
-GroundingState xóa dữ liệu nguồn mỗi lượt mới, giữ câu trả lời top hit của từng tool call.
-AnswerGuard giữ LLMTextFrame tới cuối phản hồi và chỉ chuyển câu FAQ đã lấy sang TTS:
-bỏ backtick/dòng URL nguồn, giữ nguyên tùy chọn lệnh và điều kiện. Lời dẫn trước tool
-không được đọc thành câu trả lời. Chào, cảm ơn, từ chối và hỏi lại dùng mẫu cố định.
-Vì đọc sát FAQ và đợi hoàn tất phản hồi, câu trả lời ít linh hoạt và có thể chậm hơn.
+GroundingState giữ câu FAQ của top hit trong lượt và xóa dữ liệu nguồn ở lượt mới.
+AnswerGuard đợi hết LLMTextFrame rồi chỉ phát câu FAQ: bỏ backtick/dòng URL nguồn, giữ
+nguyên tùy chọn lệnh và điều kiện. Lời dẫn trước tool không đọc thành kiến thức.
+Chào, cảm ơn, hỏi rõ và từ chối có mẫu cố định. Đánh đổi là phản hồi ít linh hoạt,
+có thể tăng thời gian chờ do đợi toàn bộ câu trả lời LLM.
 
-Guard chặn kiến thức LLM thêm ngoài nguồn; không tự sửa STT hoặc chọn nhầm mục KB.
-Nếu hit sai ý định, vẫn có thể trả lời sai ý người dùng, như lỗi gitignore lần đầu.
+V5 chặn hit hướng dẫn git init khi câu nói hỏi về theo dõi file: hỏi người dùng đang
+hỏi khởi tạo kho hay gitignore, thay vì đọc sai chủ đề. Không đổi transcript hoặc
+tự sửa git init thành gitignore. Nếu truy xuất đúng gitignore thì vẫn trả lời FAQ.
+Unit test dùng cả lỗi STT đã quan sát và câu init hợp lệ để tránh chặn nhầm.
 
 | Tình huống | Xử lý/giới hạn |
 | --- | --- |
-| Không có tài liệu | Mẫu từ chối, không phát kiến thức model tự sinh |
-| Query mơ hồ | Có thể hỏi lại bằng mẫu cố định; không bảo đảm nhận ra mọi lỗi STT |
+| Không có nguồn | Mẫu từ chối; không phát kiến thức model tự sinh |
+| STT mơ hồ | Có thể hỏi rõ; guard không phát hiện được mọi loại lỗi STT |
+| Theo dõi file nhưng hit init | Hỏi rõ ý định; không suy đoán đổi tên lệnh |
 | Ngắt lời bot | interruptions=true; false dùng AlwaysUserMuteStrategy |
-| API 401/429/timeout | check --online chẩn đoán; runtime dùng xử lý provider/Pipecat, chưa có fallback riêng |
+| API 401/429/timeout | check --online chẩn đoán; xử lý provider/Pipecat, chưa có fallback riêng |
 | Im lặng lâu | Chưa cài nhắc/timeout riêng; Disconnect khi xong |
-| Tool cycle | V4 đổi tool_choice trong handler để kết thúc bắt buộc tra cứu; test cả hit/miss |
 
-Phiên v2 bỏ tool một lần nên từ chối commit. V3 thiếu chuyển tool_choice trên context
-upstream nên lặp gọi tool, hai phiên bị hủy. Không tính các phiên lỗi này là đo thành công.
-V4 đã kiểm chứng lại qua micro và API; giữ bằng chứng trước sửa thay vì thay kết quả cũ.
+V2 từng bỏ gọi tool; V3 từng lặp tool do xử lý context upstream thiếu bước chuyển
+tool_choice. Các phiên lỗi được giữ trong phân tích, không chấm là tuning thành công.
+V4 có lỗi gitignore đầu tiên do STT. V5 đã được hỏi lại đủ bộ và đạt 26/26 trong vòng mới.
+Không suy rộng kết quả đó thành độ chính xác tuyệt đối cho mọi người nói/câu hỏi.
 
-## 4. Thí nghiệm tuning
+## 4. Tuning có số liệu
 
-Retrieval offline trên 26 câu: ngưỡng 0.1 đạt 25/26, 0.2 đạt 26/26, 0.4 đạt 25/26.
-Giữ 0.2. Bộ eval đã dùng chọn ngưỡng nên chưa phải tập kiểm tra độc lập.
-[Số liệu](report/retrieval.json).
+Retrieval: ngưỡng 0.1 đạt 25/26, 0.2 đạt 26/26, 0.4 đạt 25/26; giữ 0.2.
+[Số liệu](report/retrieval.json). Tập eval đã dùng chọn ngưỡng, chưa phải tập độc lập.
 
-Vòng v4 hỏi cùng 5 chủ đề: trạng thái, commit, tạo nhánh, conflict, ngoài phạm vi giá vàng.
-Dừng server cũ trước khi đổi profile, cùng cổng 7871 và cùng prompt/KB/revision.
-Mẫu lặp conflict của baseline được giữ riêng, không thay lần đầu.
+Vòng v5 đo cùng 5 chủ đề: status, commit, tạo nhánh, conflict, giá vàng ngoài phạm vi.
+Dừng server cũ trước khi đổi cấu hình, cùng cổng 7871; cùng hash prompt/KB và revision.
 
-| Profile | VAD stop/tokens/TTS speed | Đúng lần đầu | Mean VAD → bot server | p90 | Mean turn-end → bot server | Session |
+| Profile | VAD stop/tokens/TTS speed | Đúng trong phiên chính | Mean VAD → bot server | p90 | Mean turn-end → bot server | Session |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| baseline | 0.2/300/1.0 | 5/5 | 5.239s | 6.173s | 3.569s | 68aeda28 |
-| patient | 0.6/300/1.0 | 5/5 | 5.640s | 6.587s | 3.250s | 0bc4daa8 |
-| concise | 0.6/180/1.1 | 5/5 | 5.684s | 6.835s | 3.391s | a1645496 |
+| baseline | 0.2/300/1.0 | 5/5 | 5.305s | 6.488s | 3.122s | dca74b5e |
+| patient | 0.6/300/1.0 | 5/5 | 6.296s | 6.972s | 3.303s | 5f779413 |
+| concise | 0.6/180/1.1 | 5/5 | 5.598s | 6.246s | 2.950s | 4a2902ac |
 
-Chọn baseline: cùng 5/5 và mean theo ngừng nói VAD thấp nhất vòng này. Patient có mean
-từ chốt lượt thấp hơn nhưng mốc đó bắt đầu sau thời gian chờ VAD/STT, không thay thế
-phép đo từ ngừng nói. Người dùng xác nhận bot không trả lời khi họ chưa nói xong: 0/0/0.
-Không suy ra số đó từ cờ interrupted của assistant.
+Chọn baseline: cùng 5/5 và mean VAD → tiếng đầu thấp nhất trong các phiên chính.
+Concise có turn-end thấp hơn nhưng mốc đó bỏ qua khoảng trước khi aggregator chốt lượt.
 
-[Toàn bộ mẫu, transcript trích và snapshot](report/tuning.json).
-[Vòng trước sửa](report/tuning-before.json): baseline 4.771s, patient 4.424s (4/5),
-concise 5.927s. Patient v1 có đoạn hai tab cùng kết nối; vòng mới đã chạy tách biệt.
-Không bỏ lượt lỗi hoặc lẫn số liệu v1/v4. Mẫu nhỏ, thứ tự cố định, khác thời điểm và
-biến động API/mạng không cho phép kết luận nhân quả hoặc ưu thế thống kê.
+Baseline lấy chủ đề 3, 5, 9, 13, 21 từ phiên đủ 26 câu; patient đủ 5 câu trong một phiên.
+Concise có phiên 4258c986 dừng sau 2 câu trước khi chạy phiên đủ 5. Giữ cả dữ liệu cũ;
+nếu lấy lần hỏi đầu quan sát được của mỗi chủ đề, concise mean=6.192s, p90=6.936s,
+vẫn không đổi lựa chọn baseline. Không gọi phiên concise chính là lần đầu người dùng
+từng hỏi 5 chủ đề đó. [Toàn bộ mẫu/snapshot](report/tuning.json).
+
+[Vòng v4](report/tuning-v4.json), [vòng v1](report/tuning-before.json) giữ riêng.
+V1 patient có đoạn hai tab cùng kết nối; các vòng sau chạy tuần tự.
+Số mẫu nhỏ, thứ tự cố định, mạng/API biến động; không kết luận nhân quả/ưu thế thống kê.
+Quan sát bot trả lời trước khi user nói xong được ghi riêng trong report, không suy ra
+từ cờ assistant interrupted. Người thử xác nhận không có ở cả ba cấu hình v5: 0/0/0.
 
 ## 5. Đánh giá trước và sau
 
-| Chỉ số | V1 | V4 lần đầu | Kết quả cuối chọn một lượt nói lại |
+| Chỉ số của 26 phản hồi đầu mỗi vòng | V1 | V4 | V5 |
 | --- | ---: | ---: | ---: |
 | Đúng/từ chối phù hợp | 22/26 | 25/26 | 26/26 |
-| Mean VAD → tiếng đầu server | 4.713s | 4.991s | 5.041s |
-| p90 cùng method | 6.652s | 6.433s | 6.433s |
-| Mean turn-end → tiếng đầu server | Chưa ghi | 3.288s | 3.313s |
-| p90 turn-end → tiếng đầu server | Chưa ghi | 3.890s | 3.922s |
+| Mean VAD → bot server | 4.713s | 4.991s | 5.354s |
+| p90 VAD → bot server | 6.652s | 6.433s | 6.191s |
+| Mean turn-end → bot server | Chưa ghi | 3.288s | 3.157s |
+| p90 turn-end → bot server | Chưa ghi | 3.890s | 3.500s |
 
-Mean tăng sau sửa; không tuyên bố cải thiện tốc độ. V4 giữ điều kiện switch, bỏ bổ sung
-ngoài KB và trả lời đúng fetch/push, nhưng STT vẫn sai gitignore lần đầu.
-Người thử yêu cầu chọn lượt nói lại đúng cho kết quả cuối; lưu cả kết quả lần đầu riêng.
-[Ánh xạ 26 câu](report/voice-evaluation.json), [lần đầu](report/voice-evaluation-first-attempt.json),
-[trước sửa](report/voice-evaluation-before.json).
+Mean VAD tăng; không tuyên bố pipeline nhanh hơn. V5 giữ đúng câu KB, nhận Git ignore
+ở câu 20 và trả lời đúng trong vòng mới. V4 từng chọn retry gitignore cho kết quả cuối
+26/26, nhưng lần đầu vẫn 25/26; lưu riêng và không dùng thay cho bằng chứng v5.
 
-## 6. Reproducibility, kiểm tra và bảo mật
+[26 câu v5](report/voice-evaluation.json) trong cùng session, không thay lượt đầu bằng retry.
+STT còn sai vài chữ ở fetch, phở, học phí, rebase; từ chối ngoài phạm vi phù hợp không
+chứng minh STT nhận chính xác toàn bộ tên lệnh. Người thử đã luyện bộ câu này.
 
-Môi trường thu dữ liệu: Windows build 26300, Python 3.11.9, Pipecat 1.18.0; CPU báo
-Intel64 Family 6 Model 170 Stepping 4, 10 bộ xử lý logic. Ngày 12/12/2026, GMT+7.
-Chưa xác nhận loại micro/tai nghe và kết nối mạng; không thu định danh thiết bị vào báo cáo.
+## 6. Kiểm tra, tái lập và bảo mật
 
-Cài python -m pip install -e ".[dev]"; dùng .env.example và key cục bộ.
-[Runbook](docs/VOICE_RUNBOOK.md) hướng dẫn đo tuần tự, không mở nhiều tab cùng thu mic.
-Khởi động Windows đã sửa banner Unicode bằng PYTHONIOENCODING=utf-8, có test cp1252.
+Windows build 26300, Python 3.11.9, Pipecat 1.18.0; CPU báo Intel64 Family 6 Model 170
+Stepping 4, 10 bộ xử lý logic. Dữ liệu thu ngày 12/12/2026, GMT+7. Chưa xác nhận loại
+micro/tai nghe và kết nối mạng; không thu định danh thiết bị cá nhân vào báo cáo.
 
-Ruff và 91 test đạt; retrieval 26/26, submission-check đạt; hồi quy API riêng 26/26.
-CI Ubuntu/Python 3.12 đã chạy thành công trên bản code 78b66b2: Ruff, 91 test, retrieval
-26/26, submission-check và thống kê offline, không cần key thật.
-[Run đã kiểm chứng](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions/runs/48970481574).
-Workflow hỗ trợ push, PR và chạy thủ công; đối chiếu thêm trạng thái commit được nộp tại Actions.
+Cài python -m pip install -e ".[dev]"; cấu hình .env từ .env.example, điền key cục bộ.
+[Runbook](docs/VOICE_RUNBOOK.md), [26 câu đầy đủ](docs/VOICE_EVALUATION.md).
+Windows banner Unicode khi redirect đã sửa bằng PYTHONIOENCODING=utf-8, có test cp1252.
 
-.env, log nguyên phiên và audio/video được gitignore; test quét secret, file bị theo dõi
-và dữ liệu report. Transcript lưu text/timestamp/metric, không ghi audio. Chỉ xuất câu hỏi
-Git và metric cần chấm; snapshot allowlist không có key. Video demo lưu Drive, không commit.
+Ruff và 96 test đạt local; retrieval và API văn bản đều 26/26. CI Ubuntu/Python 3.12
+chạy lint, test, retrieval, submission-check, thống kê offline; không dùng key thật.
+[Trạng thái commit nộp](https://github.com/tuanhieu1162004-hub/K5-L3A-Track3-Day26-NguyenTuanHieu-2A202603374-VoiceAgent/actions).
+Workflow có trigger push, PR, chạy thủ công. Chỉ xác nhận CI xanh khi có run thành công.
 
-## 7. Bonus C — latency observer và CLI
+.env, key, audio/video và log nguyên phiên được gitignore. Test quét secret, file theo dõi
+và artifact. Report chỉ xuất câu hỏi Git, câu trả lời và metric cần chấm; snapshot allowlist
+không có key. Video lưu Drive. Không có audio gốc để chấm WER hoặc độ rõ TTS.
+
+## 7. Bonus C — observer và CLI
 
 TurnLatencyObserver ghi UserStoppedSpeakingFrame và BotStartedSpeakingFrame, tính
-khoảng cách bằng clock monotonic và ghi cả mốc wall-clock vào timing/transcript JSONL.
-Loại lời chào, frame lặp; hủy phép đo nếu user nói tiếp hoặc có interruption trước khi bot
-bắt đầu. UserBotLatencyObserver cũ đo từ im lặng ước lượng theo VAD, giữ method riêng.
+khoảng thời gian bằng clock monotonic, lưu cả mốc wall-clock vào timing/transcript JSONL.
+Bỏ lời chào/frame lặp, hủy phép đo nếu user nói tiếp hoặc interruption trước khi bot nói.
+Observer Pipecat cũ đo từ im lặng ước lượng VAD và dùng method riêng.
 
-voice-agent latency đọc glob Windows, transcript/timing hoặc report, xuất mean/p90/min/max
-theo method. p90 dùng nearest rank. Loại trùng session/method/sample; bản sao mâu thuẫn,
-NaN/âm/sai kiểu/JSON lỗi đều báo lỗi; không tạo mean=0 khi thiếu dữ liệu.
+voice-agent latency hỗ trợ glob Windows và JSONL/report, xuất mean/p90/min/max theo
+method; p90 nearest rank. Loại trùng session/method/sample; bản sao mâu thuẫn, âm,
+NaN, Infinity, sai kiểu, JSON lỗi đều báo lỗi; không tạo mean=0 khi thiếu dữ liệu.
+Không lấy hiệu timestamp kết thúc hội thoại để suy tiếng đầu.
 
-Đã kiểm chứng live và có metric thực của bộ 26 câu để tái lập:
-voice-agent latency report/latency-evaluation.jsonl.
-Kết quả cuối: VAD mean 5.041s/p90 6.433s; turn-end mean 3.313s/p90 3.922s.
-Đây là số đo server, chưa gồm network/buffer phát tiếng client.
-[Hướng dẫn, lệnh và đối chiếu trước/sau](docs/advanced/latency.md).
+Bộ 26 v5 có metric thực: VAD mean=5.354s/p90=6.191s; turn-end mean=3.157s/p90=3.500s.
+Chạy lại: voice-agent latency report/latency-evaluation.jsonl.
+Chưa gồm network/buffer phát tiếng client. [Code, test, trước/sau](docs/advanced/latency.md).

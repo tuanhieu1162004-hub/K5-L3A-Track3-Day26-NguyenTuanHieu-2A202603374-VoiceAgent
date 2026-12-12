@@ -2,10 +2,14 @@
 
 ## 1. Chuẩn bị
 
-Bản v4 đã được đo tại http://localhost:7871/client. Để tái lập, mở các cấu hình tuần tự
+Bản v5 đã được đo tại http://localhost:7871/client. Để tái lập, mở các cấu hình tuần tự
 để tránh hai tab cùng thu micro; sau mỗi cấu hình, Disconnect và chờ thông báo đổi cấu hình.
 Mỗi cấu hình hỏi 5 câu giống mục 2, sau đó hỏi đủ bộ đánh giá trên cấu hình được chọn.
 Snapshot mới có pipeline_revision và hash prompt/KB; không trộn các phép đo khác revision.
+Danh sách đủ 26 câu: [VOICE_EVALUATION.md](VOICE_EVALUATION.md). Vòng v5 hỏi đủ 26 trên
+baseline, lấy 5 chủ đề chuẩn làm mẫu tuning baseline, rồi đo patient và concise. Các
+lượt nói lại giữ riêng; nếu chọn một phiên đầy đủ sau phiên dừng giữa chừng, ghi rõ
+cả phiên cũ và kiểm tra ảnh hưởng của cách chọn mẫu.
 
 Điền OpenAI API key vào .env cục bộ; không gửi key vào chat hoặc commit .env.
 Cài môi trường theo README.md rồi chạy:
